@@ -89,8 +89,10 @@ function condenseIdenticalRankGroups() {
     });
 }
 
+const urlWithTimestamp = `${CHAR_STATS_URL}?t=${Date.now()}`;
+
 function loadCharacterStats() {
-  fetch(CHAR_STATS_URL, { cache: "no-store" })
+  fetch(urlWithTimestamp, { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => {
       console.log(
