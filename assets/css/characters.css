@@ -432,3 +432,8 @@
   margin: 0 0 0.25rem; }
 .skins-subrow { margin-bottom: 0.45rem; }
 .skins-subrow:last-child { margin-bottom: 0; }
+
+/* Hide repeated stage values at every viewport once identical ranks are loaded. */
+#characters .item-notes .rank-values-group.stages-identical .rank-sep,
+#characters .item-notes .rank-values-group.stages-identical .rank-val[data-rank="1"],
+#characters .item-notes .rank-values-group.stages-identical .rank-val[data-rank="2"] { display:none !important; }

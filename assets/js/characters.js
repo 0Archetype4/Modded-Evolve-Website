@@ -198,8 +198,24 @@ function viewCharHistory(charName) {
 
       const label = document.createElement('div');
       label.className = 'ch-patch-label';
-      label.innerHTML = '<span class="version-badge">' + r.patchLabel + '</span>'
-        + '<span class="ch-patch-date">' + r.patchDate + '</span>';
+      const patchMeta = document.createElement('div');
+      patchMeta.className = 'ch-patch-meta';
+      const version = document.createElement('span');
+      version.className = 'version-badge';
+      version.textContent = r.patchLabel;
+      const date = document.createElement('span');
+      date.className = 'ch-patch-date';
+      date.textContent = r.patchDate;
+      patchMeta.append(version, date);
+      const characterMeta = document.createElement('div');
+      characterMeta.className = 'ch-patch-character';
+      const characterTitle = document.createElement('strong');
+      characterTitle.textContent = charName;
+      const characterRole = document.createElement('span');
+      const role = patchClassOf(charName);
+      characterRole.textContent = role.charAt(0).toUpperCase() + role.slice(1);
+      characterMeta.append(characterTitle, characterRole);
+      label.append(patchMeta, characterMeta);
       block.appendChild(label);
 
       const entriesWrap = document.createElement('div');

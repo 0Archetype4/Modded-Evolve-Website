@@ -564,6 +564,11 @@
 
 #char-history-body { flex: 1; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
 
+/* Character patch history has a fixed subject, so give each change the full modal width. */
+#char-history-body .sub-entry { min-height: 0; }
+#char-history-body .sub-portrait-col { display: none; }
+#char-history-body .sub-abilities-col { overflow: visible; }
+
 .ch-patch-block {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -572,11 +577,17 @@
 .ch-patch-label {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.6rem;
   padding: 0.55rem 0.9rem;
   background: #111;
   border-bottom: 1px solid var(--color-border);
 }
+.ch-patch-meta,
+.ch-patch-character { display: flex; align-items: center; gap: 0.6rem; }
+.ch-patch-character { margin-left: auto; color: var(--color-text); }
+.ch-patch-character span { color: var(--color-muted); font-size: 0.72rem; }
 .ch-patch-label .version-badge { font-size: 0.72rem; }
 .ch-patch-label .ch-patch-date { font-size: 0.72rem; color: var(--color-muted); }
 .ch-patch-entries { display: flex; flex-direction: column; }
@@ -894,9 +905,9 @@ img[src*="monsterarmorregenperk"] {
   height: auto;
 }
 
-/* Char history modal: minimum height so portrait is never cut off, grows with content */
+/* Character history uses the full width and only the height each patch needs. */
 #char-history-body .sub-entry {
-  min-height: 380px;
+  min-height: 0;
   height: auto;
 }
 

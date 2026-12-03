@@ -136,24 +136,28 @@
   font:inherit; cursor:pointer; padding:.38rem .7rem; min-height:35px;}
 .character-json-status button:focus-visible {outline:2px solid #fff;outline-offset:2px;}
 .ability-card-preview {color:#d2d2d2; display:flex; flex-direction:column; gap:.7rem; font-size:.81rem; flex:1;}
-.ability-card-preview .ability-blurb {margin:0; line-height:1.55; color:#d5d5d5;}
+.ability-card-preview .ability-blurb {margin:0; min-height:9em; line-height:1.55; color:#d5d5d5;}
 .ability-card-preview .ability-key-label {font-size:.64rem; letter-spacing:.15em; text-transform:uppercase;
   color:var(--cls-color,var(--color-accent)); font-weight:700; margin-top:.15rem;}
 /* Compact stat tiles reuse the dark card surface, spacing, and class accent from the site. */
 .ability-key-stats {--ability-stat-gap:7px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ability-stat-gap);}
 .ability-key-stat {border:1px solid #292929; border-left:2px solid var(--cls-color,var(--color-accent));
   background:#161616; border-radius:var(--radius,6px);
-  padding:.67rem .55rem; min-height:76px; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:.3rem;}
-/* Three stats: keep the last box the same width and centered below the first two. */
-.ability-key-stats > .ability-key-stat:nth-child(3):last-child {
-  grid-column:1 / -1; width:calc((100% - var(--ability-stat-gap)) / 2); justify-self:center;
-}
-.ability-key-value {font-variant-numeric:tabular-nums; color:var(--color-text,#fff); font-family:var(--font-heading); font-size:1.08rem;
-  font-weight:700; line-height:1.15; overflow-wrap:anywhere;}
-.ability-key-desc {font-size:.73rem; line-height:1.35; color:#ccc; overflow-wrap:break-word;}
+  padding:.6rem .55rem; min-height:92px; min-width:0; display:flex; flex-direction:column; justify-content:flex-start; gap:.3rem;}
+.ability-key-value {font-variant-numeric:tabular-nums; color:var(--color-text,#fff); font-family:var(--font-heading); font-size:1rem;
+  font-weight:700; line-height:1.15; min-height:2.3em; overflow-wrap:anywhere;}
+.ability-key-value--paired {font-size:.9rem; letter-spacing:-.035em; white-space:nowrap; overflow-wrap:normal;}
+.ability-key-value--colored {display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.2em; row-gap:0;}
+.ability-key-value-segment {white-space:nowrap;}
+.ability-key-value-separator {color:#aaa; font-size:.82em;}
+.ability-rank-value.is-selected,
+.ability-rank-upgrade .is-selected {color:#fff; opacity:1;}
+.ability-rank-value.is-unselected,
+.ability-rank-upgrade .is-unselected {opacity:.28;}
+.ability-key-desc {font-size:.73rem; line-height:1.35; min-height:2.7em; color:#ccc; overflow-wrap:break-word;}
 /* The Meteor Burn tile displays a full DPS + duration sentence, not a single number. */
 .ability-key-stat--burn .ability-key-desc {font-weight:700; color:#eee;}
-.ability-key-stat--burn .ability-key-value {font-family:var(--font-body); font-size:.78rem; font-weight:500; line-height:1.35;}
+.ability-key-stat--burn .ability-key-value {font-family:var(--font-body); font-size:.78rem; font-weight:500; line-height:1.35; min-height:0;}
 /* Elder Kraken: show every Chain Lightning jump's damage in compact mode. */
 .ability-chain-damage {border:1px solid #323232; border-left:2px solid var(--cls-color,var(--color-accent));
   background:#171717; border-radius:var(--radius,6px); padding:.55rem .5rem .4rem; min-width:0;}
@@ -167,25 +171,9 @@
 .ability-chain-damage-table tbody td {color:#f5f5f5; font-weight:700;}
 .ability-chain-damage-table tr:last-child th, .ability-chain-damage-table tr:last-child td {border-bottom:0;}
 .ability-chain-damage-table .is-selected {background:rgba(139,26,26,.2); color:#fff;}
-/* A monster's three ranked damage values share one compact tile. */
-.ability-key-stat--stages {grid-column:1 / -1; min-height:88px; gap:.48rem;}
-.ability-key-stat--stages .ability-key-desc {font-weight:600; color:#ddd;}
-.ability-stage-values {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100%;}
-.ability-stage {min-width:0; display:flex; flex-direction:column; gap:2px; padding:3px 5px; border-radius:3px;
-  background:rgba(255,255,255,.025); border:1px solid transparent;}
-.ability-stage-number {font-size:.62rem; font-weight:700; color:#999; letter-spacing:.04em;}
-.ability-stage-value {font-variant-numeric:tabular-nums; font:700 .98rem/1.2 var(--font-heading); color:var(--color-text,#fff); overflow-wrap:anywhere;}
-.ability-stage.is-selected {border-color:var(--cls-color,var(--color-accent)); background:rgba(255,255,255,.065);}
-.ability-stage.is-selected .ability-stage-number {color:var(--cls-color,var(--color-accent));}
-/* Existing third-box centering applies only to ordinary grids. Ranked monsters
-   have a full-width first row, followed by normal two-column stat boxes. */
-.ability-key-stats--monster-stages > .ability-key-stat:nth-child(3):last-child {
-  grid-column:auto; width:auto; justify-self:stretch;
-}
-.ability-key-stats--monster-stages > .ability-key-stat:nth-child(2):last-child,
-.ability-key-stats--monster-stages > .ability-key-stat:nth-child(4):last-child {
-  grid-column:1 / -1; width:calc((100% - var(--ability-stat-gap)) / 2); justify-self:center;
-}
+/* Incomplete final rows keep the same width and start at the left edge. */
+.ability-key-stats > .ability-key-stat:last-child {width:auto; justify-self:stretch;}
+.ability-key-stat--burn .ability-key-desc {min-height:0;}
 .ability-show-details {align-self:flex-start; margin-top:auto; cursor:pointer; border:1px solid #454545; background:#151515;
   border-radius:6px; color:#eee; font-family:var(--font-body); font-size:.73rem; font-weight:700;
   padding:.48rem .8rem; min-height:37px;}
@@ -230,12 +218,12 @@ body.ability-view-ready[data-ability-view="detailed"] #characters .item-notes de
 #characters .item-notes details.ability-advanced summary{cursor:pointer;font-weight:700;color:#ededed;font-size:.83rem;}
 #characters .item-notes details.ability-advanced[open] summary{margin-bottom:.65rem;}
 #characters .item-notes .ability-mechanic-note{color:#c9c9c9;line-height:1.45;}
-#characters .ability-rank-upgrades{margin-top:.65rem;}
+#characters .ability-rank-upgrades{margin-top:.5rem;}
 #characters .ability-rank-upgrades[hidden]{display:none;}
-#characters .ability-rank-upgrades-title{color:#d1d1d1;font-size:.69rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem;}
-#characters .ability-rank-upgrades-list{display:flex;gap:.35rem;flex-wrap:wrap;}
-#characters .ability-rank-upgrade{background:#1e1e1e;border:1px solid #454545;border-radius:5px;padding:.32rem .5rem;font-size:.75rem;line-height:1.45;color:#dadada;}
-#characters .ability-rank-upgrade strong{color:#fff;margin-left:.2rem;font-weight:700;}
+#characters .ability-rank-upgrades-title{color:#d1d1d1;font-size:.69rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem;}
+#characters .ability-rank-upgrades-list{display:flex;gap:.22rem;flex-wrap:wrap;}
+#characters .ability-rank-upgrade{background:#1e1e1e;border:1px solid #454545;border-radius:5px;padding:.24rem .4rem;font-size:.71rem;line-height:1.3;color:#dadada;max-width:100%;box-sizing:border-box;}
+#characters .ability-rank-upgrade strong{color:#fff;margin-left:.15rem;font-weight:700;white-space:nowrap;}
 /* Preserve the original class-colored badges but improve faint labels and help text. */
 #characters .sv-passive [style*="color:#777"],
 #characters .char-item-col [style*="color:#777"]{color:#aaa!important;}
