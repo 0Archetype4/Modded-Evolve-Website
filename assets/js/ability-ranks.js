@@ -12,6 +12,9 @@ function setAbilityRank(btn, abilityId, rank) {
     });
     col.querySelectorAll('.rank-sep').forEach(el => el.classList.add('dimmed'));
   }
+  // Compact ability cards are generated outside the detailed stat list, so
+  // refresh their selected-stage values and rank highlights after each click.
+  window.refreshAbilityPreviews?.();
 }
 
 document.addEventListener('DOMContentLoaded', function() {
