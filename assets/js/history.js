@@ -90,7 +90,7 @@ function condenseIdenticalRankGroups() {
 }
 
 function loadCharacterStats() {
-  fetch(CHAR_STATS_URL, { cache: "no-cache" })
+  fetch(CHAR_STATS_URL, { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => {
       console.log(
