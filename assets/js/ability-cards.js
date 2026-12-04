@@ -5,6 +5,14 @@
   var compactCards=[];
   var selectedLabels=/\b(damage|dps|healing|shield|cooldown|rate of fire|range|speed|ammo capacity|ammo consumption|ammo is consumed|maximum|radius|duration|pellet|ticks per second|respawn|reload time|recharge time|arm time|health|strike delay|jump height|thrust|highlight duration|tracking duration|scan duration|cloud duration|climb speed reduction|weakspot duration|combo timer|swing time|base damage|added damage)\b/i;
   var excludeLabels=/\b(spread|rotation|angle|reload delay|movement modifier|jetpack|acquire|maintain|minimum ammo|decay during cooldown|tick rate|tick frequency|update tick|attack tick|ticks per second|explosion radius|spotter alarm|homing range|gravity while airborne|knockdown magnitude)\b/i;
+  var healingBurstCompactEids=new Set([
+    'Caira::item3.notes',
+    'Slim::item3.notes',
+    'Val::item3.notes',
+    'Lazarus::item3.notes',
+    'Emet::item3.notes',
+    'Paladin Parnell::item3.notes'
+  ]);
   // Preserve inline markup (including Tesla Mine's colored stage names)
   // while excluding the verbose stat lists and other block content.
   function firstLine(notes){
@@ -125,7 +133,7 @@
     'Slim::item0.notes': [
       {ids:['slim.abilities.leech-gun.main.damage-of-per-pellet','slim.abilities.leech-gun.main.pellet-count-of-per-shot'],label:'Damage per pellet × pellets per shot'},
       {id:'slim.abilities.leech-gun.main.rate-of-fire-of',label:'Rate of fire'},
-      {ids:['slim.abilities.leech-gun.main.maximum-cooldown-reduction-of-seconds-per-shot','slim.abilities.leech-gun.main.recharges-the-class-ability-by-seconds-per-pellet-hit'],label:'Cooldown reduction in seconds (maximum per shot / per pellet hit)'},
+      {ids:['slim.abilities.leech-gun.main.maximum-cooldown-reduction-of-seconds-per-shot','slim.abilities.leech-gun.main.recharges-the-class-ability-by-seconds-per-pellet-hit'],label:'Heal Burst cooldown saved (max/shot, per pellet)'},
       {id:'slim.abilities.leech-gun.main.reload-time-of-seconds', label:'Reload time'},
       {id:'slim.abilities.leech-gun.main.ammo-capacity-of', label:'Ammo capacity'}
     ],
@@ -201,9 +209,9 @@
       {id:'slim.abilities.mutated-adrenal-gland.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Slim::item2.notes': [
-      {ids:['slim.abilities.healing-drone.main.normal-healing-for-teammates-of-per-second','slim.abilities.healing-drone.main.incapacitated-healing-for-teammates-of-per-second'],label:'Healing per second (allies / downed)'},
+      {ids:['slim.abilities.healing-drone.main.normal-healing-for-teammates-of-per-second','slim.abilities.healing-drone.main.incapacitated-healing-for-teammates-of-per-second'],label:'Healing per second (normal / incapacitated)'},
       {id:'slim.abilities.healing-drone.main.teleport-time-of-seconds',label:'Healing delay (teleport time)'},
-      {id:'slim.abilities.healing-drone.main.heal-range-of-meters',label:'Healing range'}
+      {id:'slim.abilities.healing-drone.main.destroy-damage-threshold-of',label:'Destroy damage threshold'}
     ],
     'Slim::item3.notes': [
       {ids:['slim.abilities.heal-burst.main.normal-healing-for-teammates-of','slim.abilities.heal-burst.main.incapacitated-healing-for-teammates-of','slim.abilities.heal-burst.main.normal-healing-for-self-of'],label:'Healing (allies / downed / self)'},
@@ -580,9 +588,10 @@
     ],
     'Paladin Parnell::item0.notes': [
       {ids:['paladin-parnell.abilities.mutagen-shotgun.main.damage-of-per-pellet','paladin-parnell.abilities.mutagen-shotgun.main.pellet-count-of-per-shot'],label:'Damage per pellet × pellets per shot'},
-      {ids:['paladin-parnell.abilities.mutagen-shotgun.main.maximum-cooldown-reduction-of-seconds-per-shot','paladin-parnell.abilities.mutagen-shotgun.main.recharges-the-class-ability-by-seconds-per-leech'],label:'Maximum cooldown reduction in seconds (per shot / per leech)'},
+      {ids:['paladin-parnell.abilities.mutagen-shotgun.main.maximum-cooldown-reduction-of-seconds-per-shot','paladin-parnell.abilities.mutagen-shotgun.main.recharges-the-class-ability-by-seconds-per-leech'],label:'Heal Burst cooldown saved (max/shot, per leech)'},
       {id:'paladin-parnell.abilities.mutagen-shotgun.main.rate-of-fire-of',label:'Rate of fire'},
-      {id:'paladin-parnell.abilities.mutagen-shotgun.main.ammo-capacity-of',label:'Ammo capacity'}
+      {id:'paladin-parnell.abilities.mutagen-shotgun.main.ammo-capacity-of',label:'Ammo capacity'},
+      {id:'paladin-parnell.abilities.mutagen-shotgun.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Paladin Parnell::item1.notes': [
       {ids:['paladin-parnell.abilities.generyst-rockets.main.normal-healing-for-teammates-of-per-rocket','paladin-parnell.abilities.generyst-rockets.main.incapacitated-healing-for-teammates-of-per-rocket','paladin-parnell.abilities.generyst-rockets.main.normal-healing-for-self-of-per-rocket'],label:'Healing (allies / downed / self)'},
@@ -591,12 +600,15 @@
       {id:'paladin-parnell.abilities.generyst-rockets.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Paladin Parnell::item2.notes': [
-      {ids:['paladin-parnell.abilities.righteous-fury.on-activation.rate-of-fire-of','paladin-parnell.abilities.righteous-fury.on-activation.reload-speed-of','paladin-parnell.abilities.righteous-fury.on-activation.damage-reduction-of','paladin-parnell.abilities.righteous-fury.on-activation.jump-height-of'],label:'Bonuses (fire rate / reload / damage reduction / jump height)'},
+      {id:'paladin-parnell.abilities.righteous-fury.on-activation.rate-of-fire-of',label:'Rate of fire bonus'},
+      {id:'paladin-parnell.abilities.righteous-fury.on-activation.reload-speed-of',label:'Reload speed bonus'},
+      {id:'paladin-parnell.abilities.righteous-fury.on-activation.damage-reduction-of',label:'Damage reduction'},
+      {id:'paladin-parnell.abilities.righteous-fury.on-activation.jump-height-of',label:'Jump height bonus'},
       {id:'paladin-parnell.abilities.righteous-fury.main.active-duration-of-seconds',label:'Duration'},
       {id:'paladin-parnell.abilities.righteous-fury.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Paladin Parnell::item3.notes': [
-      {ids:['paladin-parnell.abilities.heal-burst.main.normal-healing-for-self-of','paladin-parnell.abilities.heal-burst.main.incapacitated-healing-for-self-of'],label:'Self healing (normal / downed)'},
+      {ids:['paladin-parnell.abilities.heal-burst.main.normal-healing-for-self-of','paladin-parnell.abilities.heal-burst.main.incapacitated-healing-for-self-of'],label:'Self healing (normal / incapacitated)'},
       {id:'paladin-parnell.abilities.heal-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Hank::item1.notes': [
@@ -665,7 +677,12 @@
       {id:'parnell.abilities.multifire-rocket-launcher.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Parnell::item2.notes': [
-      {ids:['parnell.abilities.super-soldier.on-activation.rate-of-fire-of','parnell.abilities.super-soldier.on-activation.sprint-speed-of','parnell.abilities.super-soldier.on-activation.run-speed-of','parnell.abilities.super-soldier.on-activation.reload-speed-of','parnell.abilities.super-soldier.on-activation.jump-height-of','parnell.abilities.super-soldier.on-activation.deals-damage-of-to-himself-this-damage-is-not-lethal','parnell.abilities.super-soldier.on-activation.self-damage-cannot-reduce-health-below'],label:'Activation bonuses / self-damage limit (fire rate / speed / reload / jump / self-damage)'},
+      {id:'parnell.abilities.super-soldier.on-activation.rate-of-fire-of',label:'Rate of fire bonus'},
+      {ids:['parnell.abilities.super-soldier.on-activation.sprint-speed-of','parnell.abilities.super-soldier.on-activation.run-speed-of'],label:'Sprint / run speed bonus'},
+      {id:'parnell.abilities.super-soldier.on-activation.reload-speed-of',label:'Reload speed bonus'},
+      {id:'parnell.abilities.super-soldier.on-activation.jump-height-of',label:'Jump height bonus'},
+      {id:'parnell.abilities.super-soldier.on-activation.deals-damage-of-to-himself-this-damage-is-not-lethal',label:'Self-damage on activation'},
+      {id:'parnell.abilities.super-soldier.on-activation.self-damage-cannot-reduce-health-below',label:'Health floor after self-damage'},
       {id:'parnell.abilities.super-soldier.main.active-duration-of-seconds',label:'Duration'},
       {id:'parnell.abilities.super-soldier.main.cooldown-of-seconds',label:'Cooldown'}
     ],
@@ -1211,6 +1228,13 @@
           return {li:rockStat(spec.id),overrideLabel:spec.label,
             burn:spec.burn ? {duration:rockStat(spec.durationId)} : null};
         }));
+      }
+      if(healingBurstCompactEids.has(notes.getAttribute('data-eid'))){
+        choices=choices.filter(function(choice){
+          var sources=choice.sources || (choice.li ? [choice.li] : []);
+          var labels=[choice.overrideLabel||''].concat(sources.map(function(source){return source.textContent;})).join(' ');
+          return !/\bduration\b/i.test(labels);
+        });
       }
       compactCards.push({notes:notes,block:block,primary:new Set(choices.flatMap(function(x){
         return (x.li ? [x.li.getAttribute('data-stat')] : []).concat(x.sources ? x.sources.slice(1).map(function(source){return source.getAttribute('data-stat');}) : [],x.burn ? [x.burn.duration.getAttribute('data-stat')] : []);
