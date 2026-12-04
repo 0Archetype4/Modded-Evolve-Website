@@ -65,6 +65,34 @@
 #systems-perks[data-tier="superior"] .perk-tier:not([data-tier="superior"]) { display: none; }
 .perk-legend { text-align: center; font-size: .8rem; color: var(--color-muted); margin: -.9rem 0 1.5rem; }
 .perk-legend b { color: #cfcfcf; font-weight: 600; }
+.perk-search-wrap { max-width: 560px; margin: 0 auto 1.25rem; }
+.perk-search-label { display: block; margin-bottom: .35rem; color: var(--color-muted); font-size: .75rem; }
+.perk-search-input {
+  display: block; width: 100%; box-sizing: border-box; padding: .65rem .85rem;
+  background: var(--color-surface2); border: 1px solid var(--color-border); border-radius: var(--radius);
+  color: var(--color-text); font: inherit;
+}
+.perk-search-input::placeholder { color: var(--color-muted); }
+.perk-search-input:focus { outline: none; border-color: var(--color-accent); }
+.perk-search-input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.perk-search-status { margin: .55rem 0 0; color: var(--color-muted); font-size: .8rem; text-align: center; }
+.perk-search-role { display: none; }
+#systems-perks[data-perk-search-active="true"] .perks-toggles,
+#systems-perks[data-perk-search-active="true"] .perk-tierbar { display: none; }
+#systems-perks[data-perk-search-active="true"] .perks-panel-inner {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; padding: .5rem 0 1.6rem;
+}
+#systems-perks[data-perk-search-active="true"] .perk-tier { display: contents !important; }
+#systems-perks[data-perk-search-active="true"] .perks-grid { display: contents; }
+#systems-perks[data-perk-search-active="true"] .perk-tier-head { display: none !important; }
+#systems-perks[data-perk-search-active="true"] .perk-search-role:not([hidden]) {
+  display: block; grid-column: 1 / -1; margin: .5rem 0 .75rem; color: var(--color-text);
+  font-family: var(--font-heading); font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase;
+}
+#systems-perks .perk-card[hidden],
+#systems-perks .perk-tier[hidden],
+#systems-perks .perk-tier-head[hidden],
+#systems-perks .perk-search-role[hidden] { display: none !important; }
 .perks-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
 .perks-panel.expanded { grid-template-rows: 1fr; }
 .perks-panel-inner { overflow: hidden; min-height: 0; }
@@ -121,6 +149,13 @@
 .perk-stat-desc-row { justify-content: center; background: rgba(var(--pf-rgb), .07); }
 .perk-stat-desc { font-size: .89rem; font-weight: 500; color: #dcdcdc; text-align: center; line-height: 1.4; }
 .perk-stat-num { color: var(--pf-bright); font-weight: 700; }
+
+@media (max-width: 900px) {
+  #systems-perks[data-perk-search-active="true"] .perks-panel-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  #systems-perks[data-perk-search-active="true"] .perks-panel-inner { grid-template-columns: 1fr; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .perk-card, .perk-card-icon, .perk-card::before, .perks-panel, .perks-toggle { transition: none; }
