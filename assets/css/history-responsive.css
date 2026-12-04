@@ -136,7 +136,8 @@
   font:inherit; cursor:pointer; padding:.38rem .7rem; min-height:35px;}
 .character-json-status button:focus-visible {outline:2px solid #fff;outline-offset:2px;}
 .ability-card-preview {color:#d2d2d2; display:flex; flex-direction:column; gap:.7rem; font-size:.81rem; flex:1;}
-.ability-card-preview .ability-blurb {margin:0; min-height:9em; line-height:1.55; color:#d5d5d5;}
+.ability-card-preview .ability-blurb {margin:0; flex:0 0 9.5em; height:9.5em; line-height:1.55; color:#d5d5d5;
+  overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6; line-clamp:6;}
 .ability-card-preview .ability-key-label {font-size:.64rem; letter-spacing:.15em; text-transform:uppercase;
   color:var(--cls-color,var(--color-accent)); font-weight:700; margin-top:.15rem;}
 /* Compact stat tiles reuse the dark card surface, spacing, and class accent from the site. */
@@ -179,6 +180,7 @@
   padding:.48rem .8rem; min-height:37px;}
 .ability-show-details:hover {border-color:var(--cls-color,var(--color-accent)); background:#252525;}
 body.ability-view-ready[data-ability-view="compact"] #characters .char-item-col .item-notes {display:none;}
+body.ability-view-ready[data-ability-view="compact"] #characters .char-item-col .item-name {min-height:2.4em;}
 /* Detailed mode keeps the toggle button so there is always a way back to compact. */
 body.ability-view-ready[data-ability-view="detailed"] #characters .char-item-col .ability-card-preview {display:flex; flex:0 0 auto;}
 body.ability-view-ready[data-ability-view="detailed"] #characters .char-item-col .ability-card-preview > :not(.ability-show-details) {display:none;}

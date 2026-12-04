@@ -31,6 +31,10 @@
   .char-card table { display: block; overflow-x: auto; }
   /* the General / Contextual Combat / Movement panels are an inline three-column grid: stack them */
   .char-card div[style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
   .patch-list-grid > .muted { grid-column: 1 / -1; }
   .char-card div[style*="padding:1.1rem 2rem"] { padding-left: 0.9rem !important; padding-right: 0.9rem !important; }
   .char-card span[style*="white-space:nowrap"] { white-space: normal !important; text-align: right; }
@@ -100,4 +104,350 @@
     overflow-wrap: break-word;
     padding: 0.85rem;
   }
+}
+
+/* Tablet and phone refinements. Keep the desktop composition unchanged. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { gap: 1.2rem; }
+  .nav-links a { font-size: 0.76rem; letter-spacing: 0.07em; }
+}
+
+@media (max-width: 900px) {
+  html, body { overflow-x: clip; }
+
+  section:not(#home):not(#voices):not(#gallery-music) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .patch-sidebar {
+    position: static;
+    max-height: none;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  #history-main,
+  .history-layout > *,
+  .char-info,
+  .char-item-col {
+    min-width: 0;
+  }
+
+  .map-card-body { flex-direction: column; }
+  .map-card-media {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .map-img-row { flex-wrap: wrap; }
+  .map-img-thumb,
+  .map-vid-thumb { flex: 1 1 130px; }
+  .map-card-minimap-panel {
+    width: 100%;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .systems-tabs,
+  .ranked-subnav {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    white-space: nowrap;
+  }
+  .systems-tab,
+  .ranked-subnav-btn { flex: 0 0 auto; }
+
+  .ranked-toolbar { align-items: stretch; }
+  .ranked-search-input { flex: 1 1 220px; min-width: 0; }
+  .ranked-sort-select { max-width: 100%; }
+  .stats-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #music-tracklist-overlay {
+    --music-panel-width: min(360px, calc(100vw - 56px));
+    width: var(--music-panel-width);
+    left: calc(0px - var(--music-panel-width));
+  }
+  #music-tab-btn.open { left: min(360px, calc(100vw - 56px)); }
+
+  #gallery-music {
+    height: calc(100vh - 60px) !important;
+    height: calc(100dvh - 60px) !important;
+  }
+  .music-overlay-header { padding: 0.75rem 1rem; }
+  .music-search { max-width: none; min-width: 0; }
+  .music-minimal-bar { gap: 0.6rem; padding: 0 0.9rem; }
+
+  #voices {
+    height: calc(100vh - 60px) !important;
+    height: calc(100dvh - 60px) !important;
+  }
+  .vl-stage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    align-content: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .vl-actor {
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .vl-actor img { width: 100%; height: 100%; }
+  .vl-subtitles { flex-wrap: wrap; gap: 0.25rem; padding: 1rem; }
+  .vl-subtitle-char { font-size: 1.15rem; }
+  .vl-subtitle-text { font-size: clamp(1rem, 2.5vw, 1.3rem); }
+}
+
+@media (min-width: 561px) and (max-width: 900px) {
+  .mh-classes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mh-class.monster { grid-column: span 3; }
+  .mh-explore,
+  .mh-ach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mh-twosides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mh-feat { height: 340px; }
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .char-portrait-col {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    max-height: 430px;
+  }
+}
+
+@media (max-width: 650px) {
+  html { font-size: 112.5%; }
+
+  nav { padding: 0 0.85rem; }
+  .nav-logo {
+    max-width: calc(100vw - 78px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.98rem;
+  }
+  .nav-toggle { width: 44px; height: 44px; flex: 0 0 auto; }
+
+  section:not(#home):not(#voices):not(#gallery-music) {
+    padding: 5.25rem 0.85rem 3rem;
+  }
+  .section-header { margin-bottom: 2rem; }
+  .section-header h2 { overflow-wrap: anywhere; }
+  footer { padding: 1.5rem 0.85rem; }
+
+  .mh-hero {
+    min-height: 80vh;
+    min-height: 80dvh;
+    padding: 7rem 0.85rem 9rem;
+  }
+  .mh-hero-news { padding: 0.85rem 0.9rem 1rem; }
+  .mh-hn-item { flex-wrap: wrap; justify-content: center; }
+  .mh-sec { padding: 3.5rem 0.9rem; }
+  .mh-head { margin-bottom: 2rem; }
+  .mh-feat { height: 320px; }
+  .mh-feat .meta { left: 1rem; right: 1rem; bottom: 1rem; }
+  .mh-feat h3 { font-size: 1.6rem; }
+  .mh-cta { width: 100%; gap: 0.65rem; }
+  .mh-btn { flex: 1 1 140px; min-height: 44px; padding: 0.75rem 1rem; }
+
+  .class-filter,
+  .char-subnav { gap: 0.35rem; }
+  .filter-btn,
+  .char-btn { min-height: 42px; }
+  .char-subnav { padding: 0.6rem; margin-bottom: 1.25rem; }
+  .char-portrait-col { max-height: 380px; }
+  .char-item-col { padding: 0.85rem; }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] > div {
+    padding: 0.6rem !important;
+  }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] > div > div[style*="display:flex;align-items:center;justify-content:space-between"] {
+    flex-wrap: wrap;
+    align-items: flex-start !important;
+    gap: 0.25rem !important;
+  }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] > div > div[style*="display:flex;align-items:center;justify-content:space-between"] > span:first-child {
+    flex: 1 1 90px;
+    min-width: 0;
+  }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] > div > div[style*="display:flex;align-items:center;justify-content:space-between"] > span[data-stat] {
+    max-width: calc(100% - 2rem);
+    margin-left: 2rem;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .ability-key-stat { padding: 0.5rem 0.45rem; min-height: 82px; }
+  .ability-key-value { font-size: 0.9rem; }
+  .ability-key-value--paired { font-size: 0.8rem; white-space: normal; }
+  .ability-key-desc { font-size: 0.69rem; }
+  .ability-view-dock {
+    top: auto;
+    right: max(0.65rem, env(safe-area-inset-right));
+    bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    transform: none;
+  }
+  .ability-view-trigger {
+    width: auto;
+    height: 44px;
+    flex-direction: row;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border-right: 1px solid #535353;
+    border-radius: 999px;
+    font-size: 0.72rem;
+  }
+  .ability-view-trigger svg { width: 18px; height: 18px; }
+  .ability-view-panel {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    transform: none;
+  }
+  #scroll-top { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+
+  .map-card-header,
+  .map-card-media { padding: 0.9rem; }
+  .map-card-name { font-size: 1.25rem; }
+  .gallery-hub-grid { width: 100%; gap: 0.65rem; }
+  .gallery-hub-btn { flex: 1 1 140px; min-width: 0; min-height: 48px; padding: 0.85rem 0.65rem; }
+  .gallery-back-bar { flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .img-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); }
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .patch-list-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); }
+  #patch-modal-overlay,
+  #char-history-overlay { padding: 0; }
+  #patch-modal,
+  #char-history-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  #patch-modal-header,
+  #char-history-header { padding: 0.7rem 0.85rem; }
+  #patch-modal-header-left { min-width: 0; flex-wrap: wrap; gap: 0.35rem 0.55rem; }
+  #patch-modal-title { overflow-wrap: anywhere; }
+  #patch-modal-class-picker,
+  #patch-modal-char-picker { gap: 0.4rem; padding: 0.6rem 0.5rem; }
+  .modal-class-btn { min-width: 64px; padding: 0.45rem; }
+  .modal-char-btn { width: min(42vw, 150px); }
+  .modal-char-btn img { height: 72px; }
+
+  .systems-tabs { gap: 0.25rem; margin-bottom: 1.3rem; }
+  .systems-tab { min-height: 44px; padding: 0.45rem 0.7rem; }
+  .perk-tierbtn { min-height: 44px; padding: 0.5rem 1rem; }
+  .download-card,
+  .download-instructions { padding: 1rem; }
+  .ranked-subnav-btn { min-height: 44px; padding: 0.55rem 0.85rem; }
+  .rank-view-toggle { max-width: 100%; overflow-x: auto; }
+  .rank-view-btn { min-height: 42px; padding: 0.45rem 0.7rem; white-space: nowrap; }
+  .ranked-podium { gap: 0.4rem; }
+  .podium-card { padding: 0.75rem 0.35rem; min-width: 0; }
+  .podium-crest { width: 64px; height: 64px; }
+  .podium-name { overflow-wrap: anywhere; }
+  .perk-panel-body { padding-left: 0.65rem; padding-right: 0.65rem; }
+  .perk-row { grid-template-columns: 1rem 32px minmax(0, 1fr) 3rem; gap: 0.45rem; }
+  .perk-ico { width: 32px; height: 32px; }
+
+  #music-tracklist-overlay {
+    --music-panel-width: min(360px, calc(100vw - 52px));
+    width: var(--music-panel-width);
+    left: calc(0px - var(--music-panel-width));
+    bottom: 70px;
+  }
+  #music-tab-btn.open { left: min(360px, calc(100vw - 52px)); }
+  .music-overlay-header { flex-wrap: wrap; gap: 0.5rem; padding: 0.6rem; }
+  .music-track { gap: 0.55rem; padding: 0.65rem; }
+  .music-track-num,
+  .music-track-play-icon { min-width: 1.5rem; }
+  .music-minimal-bar {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.4rem 0.6rem calc(0.4rem + env(safe-area-inset-bottom));
+  }
+  .music-minimal-left { order: 1; }
+  .music-minimal-right { order: 2; margin-left: auto; }
+  .music-minimal-center { order: 3; flex: 1 1 100%; gap: 0.5rem; }
+  .music-now-playing { min-width: 0; max-width: none; flex: 1 1 auto; }
+  .music-time { min-width: 58px; }
+  .music-volume { width: 54px; }
+
+  #voices { top: 60px !important; }
+  .vl-stage {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .vl-actor { aspect-ratio: 16 / 9; }
+  .vl-theatre-title { padding: 0 2.8rem; }
+  .vl-theatre-title-text { font-size: 0.68rem; }
+  .vl-theatre-exit { top: 6px; right: 6px; padding: 0.35rem 0.5rem; }
+  .vl-subtitles { padding: 0.65rem 0.75rem; min-height: 0; }
+  .vl-subtitle-char { font-size: 1rem; margin-right: 0; }
+  .vl-subtitle-text { font-size: 1rem; line-height: 1.35; }
+  .vl-controls { flex-wrap: wrap; gap: 0.45rem; padding: 0.5rem 0.65rem; }
+  .vl-progress-bar { flex: 1 1 100%; order: 3; }
+  .vl-volume { width: 58px; }
+  .vl-ctrl-time { min-width: 58px; }
+}
+
+@media (max-width: 380px) {
+  .char-items-grid { grid-template-columns: minmax(0, 1fr); }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] > div > div[style*="display:flex;align-items:center;justify-content:space-between"] {
+    flex-wrap: nowrap;
+    align-items: center !important;
+  }
+  #characters .char-card div[style*="grid-template-columns:repeat(5,1fr)"] > div > div[style*="display:flex;align-items:center;justify-content:space-between"] > span[data-stat] {
+    max-width: none;
+    margin-left: 0;
+    white-space: nowrap !important;
+  }
+  .perk-stat-row,
+  .perk-stat-head { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(40px, auto)); }
+  .perk-stat-row span + span { font-size: 0.88rem; }
+  .rank-view-btn img { display: none; }
+  .ranked-podium { grid-template-columns: 1fr; }
+}
+
+@media (pointer: coarse) and (max-width: 900px) {
+  .filter-btn,
+  .char-btn,
+  .systems-tab,
+  .perk-tierbtn,
+  .ranked-subnav-btn,
+  .map-biome-btn,
+  .gallery-back-btn,
+  .gallery-hub-btn,
+  .glossary-filter {
+    min-height: 44px;
+  }
+
+  #scroll-top {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (pointer: coarse) and (max-width: 650px) {
+  #scroll-top { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 }
