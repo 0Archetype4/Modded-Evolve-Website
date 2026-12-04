@@ -96,20 +96,19 @@
   // no stat values are hardcoded or fetched separately.
   var compactStatSelections = {
     'Renegade Abe::item0.notes': [
-      {ids:['renegade-abe.abilities.penitence.hip-fire.pellet-count-of-per-shot','renegade-abe.abilities.penitence.hip-fire.damage-of-per-pellet','renegade-abe.abilities.penitence.hip-fire.alt-fire-burst-of-shots','renegade-abe.abilities.penitence.hip-fire.alt-fire-damage-of-per-pellet'],calculate:'product-groups',groups:[[0,1],[0,2,3]],label:'Shot damage (primary / alternate)'},
-      {ids:['renegade-abe.abilities.penitence.hip-fire.pellet-count-of-per-shot','renegade-abe.abilities.penitence.hip-fire.alt-fire-burst-of-shots'],calculate:'product-groups',groups:[[0],[0,1]],label:'Pellets fired (primary / alternate)'},
-      {id:'renegade-abe.abilities.penitence.hip-fire.alt-fire-burst-of-shots', label:'Alternate shots fired simultaneously'},
+      {ids:['renegade-abe.abilities.penitence.hip-fire.damage-of-per-pellet','renegade-abe.abilities.penitence.hip-fire.alt-fire-damage-of-per-pellet'],label:'Damage per pellet (primary / alternate)'},
+      {ids:['renegade-abe.abilities.penitence.hip-fire.pellet-count-of-per-shot','renegade-abe.abilities.penitence.hip-fire.alt-fire-burst-of-shots'],calculate:'product-groups',groups:[[0],[0,1]],label:'Pellets fired (primary / alt-fire; 2 shots simultaneously)'},
       {id:'renegade-abe.abilities.penitence.main.ammo-capacity-of', label:'Ammo capacity'},
       {id:'renegade-abe.abilities.penitence.main.reload-time-of-seconds', label:'Reload time'},
       {ids:['renegade-abe.abilities.penitence.penitence-dot.damage-of-per-second','renegade-abe.abilities.penitence.penitence-dot.update-tick-frequency-of'],calculate:'divide',label:'Poison damage per tick'},
       {id:'renegade-abe.abilities.penitence.penitence-dot.duration-of-seconds',label:'Poison duration'}
     ],
     'Crow::item1.notes': [
-      {id:'crow.abilities.stasis-gun.rapid-fire.duration-of-seconds', label:'Uncharged stasis duration'},
-      {id:'crow.abilities.stasis-gun.rapid-fire.projectile-speed-of-meters-per-second', label:'Uncharged projectile speed'},
-      {id:'crow.abilities.stasis-gun.charged-shot.duration-of-seconds', label:'Charged stasis duration'},
-      {id:'crow.abilities.stasis-gun.charged-shot.projectile-speed-of-meters-per-second', label:'Charged projectile speed'},
-      {id:'crow.abilities.stasis-gun.main.reload-time-of-seconds', label:'Reload time'}
+      {ids:['crow.abilities.stasis-gun.rapid-fire.projectile-speed-of-meters-per-second','crow.abilities.stasis-gun.charged-shot.projectile-speed-of-meters-per-second'],label:'Projectile speed (uncharged / charged)'},
+      {ids:['crow.abilities.stasis-gun.rapid-fire.duration-of-seconds','crow.abilities.stasis-gun.charged-shot.duration-of-seconds'],label:'Duration (uncharged / charged)'},
+      {ids:['crow.abilities.stasis-gun.rapid-fire.movement-speed-reduction-of','crow.abilities.stasis-gun.charged-shot.movement-speed-reduction-of'],label:'Movement speed reduction'},
+      {id:'crow.abilities.stasis-gun.charged-shot.charge-up-time-of-second',label:'Charge-up time'},
+      {id:'crow.abilities.stasis-gun.main.rate-of-fire-of',label:'Rate of fire'}
     ],
     'Crow::item2.notes': [
       {id:'crow.abilities.pet-batray.monster-detection.highlight-duration-of-seconds', label:'Highlight duration'},
@@ -117,21 +116,28 @@
       {id:'crow.abilities.pet-batray.main.flight-range-of-meters', label:'Flight range'},
       {id:'crow.abilities.pet-batray.main.detection-radius-of-meters', label:'Detection radius'}
     ],
+    'Crow::item3.notes': [
+      {id:'crow.abilities.planet-scanner.main.tracking-duration-of-seconds',label:'Tracking duration'},
+      {id:'crow.abilities.planet-scanner.main.recharge-time-of-seconds',label:'Cooldown'},
+      {ids:['crow.abilities.planet-scanner.main.run-speed-of-for-seconds-after-scanning','crow.abilities.planet-scanner.main.sprint-speed-of-for-seconds-after-scanning'],calculate:'speed-pair',label:'Run / sprint speed bonus'},
+      {id:'crow.abilities.planet-scanner.main.dodge-thrust-bonus-of-for-seconds-after-scanning',label:'Dodge thrust bonus'}
+    ],
     'Slim::item0.notes': [
-      {id:'slim.abilities.leech-gun.main.maximum-cooldown-reduction-of-seconds-per-shot', label:'Maximum cooldown reduction per shot'},
+      {ids:['slim.abilities.leech-gun.main.damage-of-per-pellet','slim.abilities.leech-gun.main.pellet-count-of-per-shot'],label:'Damage per pellet × pellets per shot'},
+      {id:'slim.abilities.leech-gun.main.rate-of-fire-of',label:'Rate of fire'},
+      {ids:['slim.abilities.leech-gun.main.maximum-cooldown-reduction-of-seconds-per-shot','slim.abilities.leech-gun.main.recharges-the-class-ability-by-seconds-per-pellet-hit'],label:'Cooldown reduction in seconds (maximum per shot / per pellet hit)'},
       {id:'slim.abilities.leech-gun.main.reload-time-of-seconds', label:'Reload time'},
-      {id:'slim.abilities.leech-gun.main.ammo-capacity-of', label:'Ammo capacity'},
-      {id:'slim.abilities.leech-gun.main.projectile-speed-of-meters-per-second', label:'Projectile speed'}
+      {id:'slim.abilities.leech-gun.main.ammo-capacity-of', label:'Ammo capacity'}
     ],
     'Hank::item0.notes': [
       {id:'hank.abilities.laser-cutter.main.damage-of-per-tick',label:'Damage per tick'},
-      {id:'hank.abilities.laser-cutter.main.ammo-is-consumed-every-seconds',label:'Ammo consumption'},
+      {id:'hank.abilities.laser-cutter.main.ammo-is-consumed-every-seconds',label:'Ammo consumption interval (s)'},
       {id:'hank.abilities.laser-cutter.main.reload-time-of-seconds',label:'Recharge time'},
       {id:'hank.abilities.laser-cutter.main.ammo-capacity-of',label:'Ammo capacity'}
     ],
     'Tech Sergeant Hank::item0.notes': [
       {id:'tech-sergeant-hank.abilities.laser-cannon.main.damage-of-per-tick',label:'Damage per tick'},
-      {id:'tech-sergeant-hank.abilities.laser-cannon.main.ammo-is-consumed-every-seconds',label:'Ammo consumption'},
+      {id:'tech-sergeant-hank.abilities.laser-cannon.main.ammo-is-consumed-every-seconds',label:'Ammo consumption interval (s)'},
       {id:'tech-sergeant-hank.abilities.laser-cannon.main.reload-time-of-seconds',label:'Recharge time'},
       {id:'tech-sergeant-hank.abilities.laser-cannon.main.ammo-capacity-of',label:'Ammo capacity'}
     ],
@@ -145,53 +151,63 @@
     'Caira::item1.notes': [
       {ids:['caira.abilities.healing-grenade-launcher.main.normal-healing-for-teammates-of-per-grenade','caira.abilities.healing-grenade-launcher.main.incapacitated-healing-for-teammates-of-per-grenade','caira.abilities.healing-grenade-launcher.main.normal-healing-for-self-of-per-grenade'],label:'Healing (allies / downed / self)'},
       {id:'caira.abilities.healing-grenade-launcher.main.ammo-capacity-of',label:'Ammo capacity'},
+      {id:'caira.abilities.healing-grenade-launcher.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'caira.abilities.healing-grenade-launcher.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Caira::item2.notes': [
       {id:'caira.abilities.acceleration-field.main.radius-of-meters',label:'Field radius'},
+      {ids:['caira.abilities.acceleration-field.while-active.run-speed-of','caira.abilities.acceleration-field.while-active.sprint-speed-of'],label:'Run / sprint speed increase'},
       {id:'caira.abilities.acceleration-field.main.active-duration-of-seconds',label:'Duration'},
       {id:'caira.abilities.acceleration-field.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Caira::item3.notes': [
       {ids:['caira.abilities.healing-burst.main.normal-healing-for-teammates-of','caira.abilities.healing-burst.main.incapacitated-healing-for-teammates-of'],label:'Healing (allies / downed)'},
       {id:'caira.abilities.healing-burst.main.radius-of-meters',label:'Healing range'},
-      {id:'caira.abilities.healing-burst.main.duration-of-seconds',label:'Duration'},
       {id:'caira.abilities.healing-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Quantum Caira::item0.notes': [
+      {id:'quantum-caira.abilities.proton-field.main.rate-of-fire-of',label:'Rate of fire'},
+      {id:'quantum-caira.abilities.proton-field.proton-field-zone.damage-of-per-second',label:'Field damage per second'},
       {id:'quantum-caira.abilities.proton-field.main.ammo-capacity-of',label:'Ammo capacity'},
-      {id:'quantum-caira.abilities.proton-field.main.reload-time-of-seconds',label:'Reload time'},
-      {id:'quantum-caira.abilities.proton-field.proton-field-zone.area-lifetime-of-seconds',label:'Field duration'},
-      {id:'quantum-caira.abilities.proton-field.proton-field-zone.radius-of-meters',label:'Field radius'}
+      {id:'quantum-caira.abilities.proton-field.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Quantum Caira::item1.notes': [
       {id:'quantum-caira.abilities.regeneration-field.main.normal-healing-for-teammates-of-per-second',label:'Healing per second'},
       {id:'quantum-caira.abilities.regeneration-field.main.incapacitated-healing-for-teammates-of-per-second',label:'Healing per second while incapacitated'},
+      {id:'quantum-caira.abilities.regeneration-field.main.rate-of-fire-of',label:'Rate of fire'},
+      {id:'quantum-caira.abilities.regeneration-field.main.radius-of-meters',label:'Field radius'},
+      {id:'quantum-caira.abilities.regeneration-field.main.area-lifetime-of-seconds',label:'Duration'},
       {id:'quantum-caira.abilities.regeneration-field.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'quantum-caira.abilities.regeneration-field.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Quantum Caira::item2.notes': [
       {id:'quantum-caira.abilities.neutron-barrier.main.effect-duration-of-seconds',label:'Effect duration'},
+      {id:'quantum-caira.abilities.neutron-barrier.while-active.damage-reduction-of',label:'Damage reduction'},
       {id:'quantum-caira.abilities.neutron-barrier.main.cooldown-of-seconds',label:'Cooldown'},
       {id:'quantum-caira.abilities.neutron-barrier.main.radius-of-meters',label:'Barrier radius'}
     ],
     'Quantum Caira::item3.notes': [
       {ids:['quantum-caira.abilities.generyst-ii-field.on-allies.normal-healing-for-teammates-of-per-second','quantum-caira.abilities.generyst-ii-field.on-allies.incapacitated-healing-for-teammates-of-per-second','quantum-caira.abilities.generyst-ii-field.on-allies.incapacitated-healing-for-self-of-per-second'],label:'Healing (allies / downed / self)'},
+      {id:'quantum-caira.abilities.generyst-ii-field.on-the-monster.damage-of-per-second',label:'Damage per second'},
       {id:'quantum-caira.abilities.generyst-ii-field.main.active-duration-of-seconds',label:'Duration'},
       {id:'quantum-caira.abilities.generyst-ii-field.main.cooldown-of-seconds',label:'Cooldown'},
-      {id:'quantum-caira.abilities.generyst-ii-field.main.radius-of-meters',label:'Field radius'},
-      {value:'3',label:'Maximum field stacks'}
+      {id:'quantum-caira.abilities.generyst-ii-field.main.radius-of-meters',label:'Field radius'}
     ],
     'Slim::item1.notes': [
       {id:'slim.abilities.mutated-adrenal-gland.main.health-regeneration-of-per-second',label:'Health per second'},
+      {ids:['slim.abilities.mutated-adrenal-gland.main.run-speed-bonus-of','slim.abilities.mutated-adrenal-gland.main.sprint-speed-bonus-of'],label:'Run / sprint speed bonus'},
       {id:'slim.abilities.mutated-adrenal-gland.main.jump-height-of',label:'Jump height'},
       {id:'slim.abilities.mutated-adrenal-gland.main.active-duration-of-seconds',label:'Duration'},
       {id:'slim.abilities.mutated-adrenal-gland.main.cooldown-of-seconds',label:'Cooldown'}
     ],
+    'Slim::item2.notes': [
+      {ids:['slim.abilities.healing-drone.main.normal-healing-for-teammates-of-per-second','slim.abilities.healing-drone.main.incapacitated-healing-for-teammates-of-per-second'],label:'Healing per second (allies / downed)'},
+      {id:'slim.abilities.healing-drone.main.teleport-time-of-seconds',label:'Healing delay (teleport time)'},
+      {id:'slim.abilities.healing-drone.main.heal-range-of-meters',label:'Healing range'}
+    ],
     'Slim::item3.notes': [
       {ids:['slim.abilities.heal-burst.main.normal-healing-for-teammates-of','slim.abilities.heal-burst.main.incapacitated-healing-for-teammates-of','slim.abilities.heal-burst.main.normal-healing-for-self-of'],label:'Healing (allies / downed / self)'},
       {id:'slim.abilities.heal-burst.main.radius-of-meters',label:'Healing range'},
-      {id:'slim.abilities.heal-burst.main.duration-of-seconds',label:'Duration'},
       {id:'slim.abilities.heal-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Bucket::item0.notes': [
@@ -203,20 +219,25 @@
     'Bucket::item1.notes': [
       {id:'bucket.abilities.sentry-guns.sentry-gun.health-of',label:'Sentry health'},
       {id:'bucket.abilities.sentry-guns.sentry-gun.damage-of-per-bullet',label:'Damage per bullet'},
-      {id:'bucket.abilities.sentry-guns.sentry-gun.rate-of-fire-of',label:'Rate of fire'}
+      {id:'bucket.abilities.sentry-guns.sentry-gun.activation-time-of-seconds',label:'Arm time'},
+      {id:'bucket.abilities.sentry-guns.sentry-gun.engage-distance-of-meters',label:'Engage / disengage range'},
+      {id:'bucket.abilities.sentry-guns.sentry-gun.rate-of-fire-of',label:'Rate of fire (shots/min)',calculate:'multiply-constant',factor:60}
     ],
     'Bucket::item2.notes': [
+      {ids:['bucket.abilities.mechanized-recharge.main.rate-of-fire-of','bucket.abilities.mechanized-recharge.main.reload-speed-of','bucket.abilities.mechanized-recharge.main.weapon-swap-speed-of'],label:'Weapon bonuses (fire rate / reload / swap)'},
       {id:'bucket.abilities.mechanized-recharge.main.effect-duration-of-seconds',label:'Duration'},
       {id:'bucket.abilities.mechanized-recharge.main.radius-of-meters',label:'Range'},
       {id:'bucket.abilities.mechanized-recharge.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Cabot::item0.notes': [
-      {id:'cabot.abilities.rail-cannon.bullet.damage-of',label:'Damage'},
+      {ids:['cabot.abilities.rail-cannon.bullet.damage-of','cabot.abilities.rail-cannon.explosion.blast-damage-of'],label:'Damage (direct / explosion)'},
       {id:'cabot.abilities.rail-cannon.main.ammo-capacity-of',label:'Ammo capacity'},
+      {id:'cabot.abilities.rail-cannon.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'cabot.abilities.rail-cannon.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Cabot::item1.notes': [
       {id:'cabot.abilities.damage-amplifier.main.damage-per-energy-of',label:'Damage per energy'},
+      {value:'75%',label:'Damage increase'},
       {id:'cabot.abilities.damage-amplifier.main.range-of-meters',label:'Range'},
       {id:'cabot.abilities.damage-amplifier.main.reload-time-of-seconds',label:'Recharge time'},
       {id:'cabot.abilities.damage-amplifier.main.ammo-capacity-of',label:'Ammo capacity'}
@@ -228,9 +249,9 @@
       {id:'cabot.abilities.dust-tagging.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Cabot::item3.notes': [
-      {id:'cabot.abilities.shield-burst.main.shield-of-for-teammates',label:'Shield for teammates'},
+      {ids:['cabot.abilities.shield-burst.main.shield-of-for-teammates','cabot.abilities.shield-burst.main.shield-of-for-self'],label:'Shield (allies / self)'},
+      {ids:['cabot.abilities.shield-burst.main.shield-decay-of-per-second-for-teammates','cabot.abilities.shield-burst.main.shield-decay-of-per-second-for-self'],label:'Shield decay per second (allies / self)'},
       {id:'cabot.abilities.shield-burst.main.radius-of-meters',label:'Range'},
-      {id:'cabot.abilities.shield-burst.main.active-duration-of-second',label:'Duration'},
       {id:'cabot.abilities.shield-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Battle Cabot::item0.notes': [
@@ -243,12 +264,13 @@
       {id:'battle-cabot.abilities.solar-blast.main.damage-of',label:'Damage'},
       {id:'battle-cabot.abilities.solar-blast.main.strike-delay-of-seconds',label:'Strike delay'},
       {id:'battle-cabot.abilities.solar-blast.main.cooldown-of-seconds',label:'Cooldown'},
-      {id:'battle-cabot.abilities.solar-blast.main.explosion-radius-of-meters-full-damage-within-meters',label:'Full-damage radius'}
+      {id:'battle-cabot.abilities.solar-blast.main.explosion-radius-of-meters-full-damage-within-meters',label:'Explosion radius (m, outer / full damage)'}
     ],
     'Battle Cabot::item2.notes': [
       {id:'battle-cabot.abilities.orbital-concealment.main.cloud-duration-of-seconds',label:'Cloud duration'},
       {id:'battle-cabot.abilities.orbital-concealment.main.cloak-duration-of-seconds',label:'Cloak duration'},
       {id:'battle-cabot.abilities.orbital-concealment.main.cloud-radius-of-meters',label:'Cloud radius'},
+      {ids:['battle-cabot.abilities.orbital-concealment.main.run-speed-bonus-of','battle-cabot.abilities.orbital-concealment.main.sprint-speed-bonus-of'],label:'Run / sprint speed bonus'},
       {id:'battle-cabot.abilities.orbital-concealment.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Sunny::item0.notes': [
@@ -258,7 +280,7 @@
     ],
     'Sunny::item1.notes': [
       {id:'sunny.abilities.jetpack-booster.jetpack-boost.dodge-thrust-of',label:'Dodge thrust increase'},
-      {id:'sunny.abilities.jetpack-booster.main.reload-time-of-seconds',label:'Reload time'},
+      {ids:['sunny.abilities.jetpack-booster.main.reload-time-of-seconds','sunny.abilities.jetpack-booster.main.reload-delay-of-seconds-when-fully-emptied'],label:'Reload time (refill / delay)'},
       {id:'sunny.abilities.jetpack-booster.main.ammo-capacity-of',label:'Ammo capacity'}
     ],
     'Kala::item0.notes': [
@@ -275,17 +297,21 @@
     ],
     'Maggie::item1.notes': [
       {id:'maggie.abilities.harpoon-traps.main.harpoon-trap-health-of',label:'Trap health'},
+      {id:'maggie.abilities.harpoon-traps.main.maximum-of-harpoon-traps-in-the-world',label:'Maximum traps deployed'},
+      {id:'maggie.abilities.harpoon-traps.main.climb-speed-reduction-of-while-tethered',label:'Climb speed reduction'},
       {id:'maggie.abilities.harpoon-traps.main.reload-time-of-seconds',label:'Reload time'},
       {id:'maggie.abilities.harpoon-traps.main.arm-time-of-seconds',label:'Arm time'},
       {id:'maggie.abilities.harpoon-traps.main.trigger-distance-of-meters',label:'Trigger distance'}
     ],
     'Maggie::item2.notes': [
       {id:'maggie.abilities.pet-trapjaw.main.health-of',label:'Daisy health'},
+      {ids:['maggie.abilities.pet-trapjaw.speed-field.run-speed-of','maggie.abilities.pet-trapjaw.speed-field.sprint-speed-of'],label:'Daisy run / sprint speed increase'},
       {id:'maggie.abilities.pet-trapjaw.speed-field.field-radius-of-meters',label:'Speed boost range'}
     ],
     'Maggie::item3.notes': [
       {id:'maggie.abilities.planet-scanner.main.tracking-duration-of-seconds',label:'Tracking duration'},
       {id:'maggie.abilities.planet-scanner.main.recharge-time-of-seconds',label:'Cooldown'},
+      {ids:['maggie.abilities.planet-scanner.main.run-speed-of-for-seconds-after-scanning','maggie.abilities.planet-scanner.main.sprint-speed-of-for-seconds-after-scanning'],calculate:'speed-pair',label:'Run / sprint speed bonus'},
       {id:'maggie.abilities.planet-scanner.main.dodge-thrust-bonus-of-for-seconds-after-scanning',label:'Dodge thrust bonus'}
     ],
     'Wasteland Maggie::item0.notes': [
@@ -293,6 +319,7 @@
       {id:'wasteland-maggie.abilities.burst-pistol.burst-pistol-burn-dot.damage-of-per-second',label:'Burn damage per second'},
       {id:'wasteland-maggie.abilities.burst-pistol.burst-pistol-burn-dot.duration-of-seconds',label:'Burn duration'},
       {id:'wasteland-maggie.abilities.burst-pistol.main.ammo-capacity-of',label:'Ammo capacity'},
+      {id:'wasteland-maggie.abilities.burst-pistol.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'wasteland-maggie.abilities.burst-pistol.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Wasteland Maggie::item1.notes': [
@@ -309,31 +336,36 @@
     'Wasteland Maggie::item3.notes': [
       {id:'wasteland-maggie.abilities.planet-scanner.main.tracking-duration-of-seconds',label:'Tracking duration'},
       {id:'wasteland-maggie.abilities.planet-scanner.main.recharge-time-of-seconds',label:'Cooldown'},
+      {ids:['wasteland-maggie.abilities.planet-scanner.main.run-speed-of-for-seconds-after-scanning','wasteland-maggie.abilities.planet-scanner.main.sprint-speed-of-for-seconds-after-scanning'],calculate:'speed-pair',label:'Run / sprint speed bonus'},
       {id:'wasteland-maggie.abilities.planet-scanner.main.dodge-thrust-bonus-of-for-seconds-after-scanning',label:'Dodge thrust bonus'}
     ],
     'Griffin::item1.notes': [
       {id:'griffin.abilities.harpoon-gun.main.damage-of',label:'Damage'},
       {id:'griffin.abilities.harpoon-gun.main.tether-range-of-meters',label:'Tether range'},
-      {id:'griffin.abilities.harpoon-gun.main.rate-of-fire-of',label:'Reload delay'},
+      {id:'griffin.abilities.harpoon-gun.main.climb-speed-reduction-of-while-tethered',label:'Climb speed reduction'},
       {id:'griffin.abilities.harpoon-gun.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Griffin::item2.notes': [
       {id:'griffin.abilities.sound-spikes.detection-radius.running-meters',label:'Detection range while running'},
       {id:'griffin.abilities.sound-spikes.detection-radius.sneaking-meters',label:'Detection range while sneaking'},
-      {id:'griffin.abilities.sound-spikes.main.sound-spike-health-of',label:'Sound Spike health'}
+      {id:'griffin.abilities.sound-spikes.main.sound-spike-health-of',label:'Sound Spike health'},
+      {id:'griffin.abilities.sound-spikes.main.maximum-of-sound-spikes-in-the-world',label:'Maximum Sound Spikes'}
     ],
     'Griffin::item3.notes': [
       {id:'griffin.abilities.planet-scanner.main.tracking-duration-of-seconds',label:'Tracking duration'},
       {id:'griffin.abilities.planet-scanner.main.recharge-time-of-seconds',label:'Cooldown'},
+      {ids:['griffin.abilities.planet-scanner.main.run-speed-of-for-seconds-after-scanning','griffin.abilities.planet-scanner.main.sprint-speed-of-for-seconds-after-scanning'],calculate:'speed-pair',label:'Run / sprint speed bonus'},
       {id:'griffin.abilities.planet-scanner.main.dodge-thrust-bonus-of-for-seconds-after-scanning',label:'Dodge thrust bonus'}
     ],
     'Electro Griffin::item0.notes': [
       {id:'electro-griffin.abilities.the-laser-storm.main.damage-of-per-bullet',label:'Damage per bullet'},
+      {id:'electro-griffin.abilities.the-laser-storm.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'electro-griffin.abilities.the-laser-storm.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'electro-griffin.abilities.the-laser-storm.main.reload-time-of-seconds',label:'Reload time'},
-      {id:'electro-griffin.abilities.the-laser-storm.slow.duration-of-seconds',label:'Slow duration'}
+      {ids:['electro-griffin.abilities.the-laser-storm.slow.movement-speed-reduction-of','electro-griffin.abilities.the-laser-storm.slow.duration-of-seconds'],label:'Movement slow (reduction / duration)'}
     ],
     'Electro Griffin::item1.notes': [
+      {id:'electro-griffin.abilities.the-final-lockdown.main.damage-of-per-second',label:'Damage per second'},
       {id:'electro-griffin.abilities.the-final-lockdown.main.tether-range-of-meters',label:'Tether range'},
       {id:'electro-griffin.abilities.the-final-lockdown.main.climb-speed-reduction-of',label:'Climb speed reduction'},
       {id:'electro-griffin.abilities.the-final-lockdown.main.reload-time-of-seconds',label:'Reload time'},
@@ -342,18 +374,20 @@
     'Electro Griffin::item2.notes': [
       {id:'electro-griffin.abilities.sound-spikes.detection-radius.running-meters',label:'Detection range while running'},
       {id:'electro-griffin.abilities.sound-spikes.detection-radius.sneaking-meters',label:'Detection range while sneaking'},
-      {id:'electro-griffin.abilities.sound-spikes.main.sound-spike-health-of',label:'Sound Spike health'}
+      {id:'electro-griffin.abilities.sound-spikes.main.sound-spike-health-of',label:'Sound Spike health'},
+      {id:'electro-griffin.abilities.sound-spikes.main.maximum-of-sound-spikes-in-the-world',label:'Maximum Sound Spikes'}
     ],
     'Electro Griffin::item3.notes': [
       {id:'electro-griffin.abilities.planet-scanner.main.tracking-duration-of-seconds',label:'Tracking duration'},
       {id:'electro-griffin.abilities.planet-scanner.main.recharge-time-of-seconds',label:'Cooldown'},
+      {ids:['electro-griffin.abilities.planet-scanner.main.run-speed-of-for-seconds-after-scanning','electro-griffin.abilities.planet-scanner.main.sprint-speed-of-for-seconds-after-scanning'],calculate:'speed-pair',label:'Run / sprint speed bonus'},
       {id:'electro-griffin.abilities.planet-scanner.main.dodge-thrust-bonus-of-for-seconds-after-scanning',label:'Dodge thrust bonus'}
     ],
     'Abe::item1.notes': [
       {id:'abe.abilities.stasis-grenades.main.movement-speed-reduction-of',label:'Movement speed reduction'},
       {id:'abe.abilities.stasis-grenades.main.duration-of-seconds',label:'Duration'},
       {id:'abe.abilities.stasis-grenades.main.radius-of-meters',label:'Radius'},
-      {id:'abe.abilities.stasis-grenades.main.ammo-capacity-of',label:'Ammo capacity'}
+      {id:'abe.abilities.stasis-grenades.main.maximum-of-stasis-grenades-in-the-world',label:'Maximum grenades deployed'}
     ],
     'Abe::item2.notes': [
       {id:'abe.abilities.tracking-dart-pistol.main.tracking-duration-of-seconds',label:'Tracking duration'},
@@ -363,12 +397,14 @@
     'Abe::item3.notes': [
       {id:'abe.abilities.planet-scanner.main.tracking-duration-of-seconds',label:'Tracking duration'},
       {id:'abe.abilities.planet-scanner.main.recharge-time-of-seconds',label:'Cooldown'},
+      {ids:['abe.abilities.planet-scanner.main.run-speed-of-for-seconds-after-scanning','abe.abilities.planet-scanner.main.sprint-speed-of-for-seconds-after-scanning'],calculate:'speed-pair',label:'Run / sprint speed bonus'},
       {id:'abe.abilities.planet-scanner.main.dodge-thrust-bonus-of-for-seconds-after-scanning',label:'Dodge thrust bonus'}
     ],
     'Jack::item1.notes': [
       {id:'jack.abilities.repulsor.main.range-of-meters',label:'Range'},
       {id:'jack.abilities.repulsor.main.ammo-capacity-of',label:'Ammo capacity'},
-      {id:'jack.abilities.repulsor.main.ammo-is-consumed-every-seconds-while-the-beam-is-effective',label:'Ammo drain while effective'},
+      {id:'jack.abilities.repulsor.main.ammo-is-consumed-every-seconds-while-the-beam-is-effective',calculate:'rate',label:'Ammo consumed per second while effective'},
+      {id:'jack.abilities.repulsor.main.activation-cost-of-ammo',label:'Ammo per activation'},
       {id:'jack.abilities.repulsor.main.reload-time-of-seconds',label:'Recharge time'}
     ],
     'Jack::item2.notes': [
@@ -380,6 +416,7 @@
     'Jack::item3.notes': [
       {id:'jack.abilities.planet-scanner.main.tracking-duration-of-seconds',label:'Tracking duration'},
       {id:'jack.abilities.planet-scanner.main.recharge-time-of-seconds',label:'Cooldown'},
+      {ids:['jack.abilities.planet-scanner.main.run-speed-of-for-seconds-after-scanning','jack.abilities.planet-scanner.main.sprint-speed-of-for-seconds-after-scanning'],calculate:'speed-pair',label:'Run / sprint speed bonus'},
       {id:'jack.abilities.planet-scanner.main.dodge-thrust-bonus-of-for-seconds-after-scanning',label:'Dodge thrust bonus'}
     ],
     'Kraken::item0.notes': [
@@ -413,7 +450,7 @@
       {id:'gorgon.abilities.spider-trap.main.spider-trap-health-of',label:'Spider Trap health'}
     ],
     'Gorgon::item2.notes': [
-      {ids:['gorgon.abilities.acid-spit.main.direct-damage-of-per-tick','gorgon.abilities.acid-spit.main.attack-tick-rate-of'],calculate:'product',label:'Direct damage per second'},
+      {ids:['gorgon.abilities.acid-spit.main.direct-damage-of-per-tick','gorgon.abilities.acid-spit.main.attack-tick-rate-of'],calculate:'per-tick',label:'Direct damage'},
       {id:'gorgon.abilities.acid-spit.main.spray-duration-of-seconds',label:'Spray duration'},
       {id:'gorgon.abilities.acid-spit.acid-pool-dot.damage-of-per-second',label:'Pool damage per second'},
       {id:'gorgon.abilities.acid-spit.acid-pool.lifetime-of-seconds',label:'Pool duration'}
@@ -426,13 +463,14 @@
     ],
     'Glacial Behemoth::item0.notes': [
       {id:'glacial-behemoth.abilities.killing-frost.main-projectile.impact-damage-of',label:'Impact damage'},
-      {id:'glacial-behemoth.abilities.killing-frost.frost.damage-of-per-second',label:'Frost damage per second'},
+      {id:'glacial-behemoth.abilities.killing-frost.frost.damage-of-per-second',label:'Frost AOE damage per second'},
+      {ids:['glacial-behemoth.abilities.killing-frost.frost.reload-speed-of','glacial-behemoth.abilities.killing-frost.frost.weapon-switch-speed-of','glacial-behemoth.abilities.killing-frost.frost.beam-weapon-recharge-rate-of'],label:'Enemy speed penalties (reload / weapon swap / beam recharge)'},
       {id:'glacial-behemoth.abilities.killing-frost.frost.lifetime-of-seconds',label:'Frost duration'},
-      {id:'glacial-behemoth.abilities.killing-frost.main.time-before-firing-of',label:'Time before firing'},
       {id:'glacial-behemoth.abilities.killing-frost.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Glacial Behemoth::item1.notes': [
       {id:'glacial-behemoth.abilities.ice-spear.main.damage-of',label:'Damage'},
+      {ids:['glacial-behemoth.abilities.ice-spear.main.minimum-collision-radius-of','glacial-behemoth.abilities.ice-spear.main.maximum-collision-radius-of'],label:'Hitbox radius (minimum / maximum)'},
       {id:'glacial-behemoth.abilities.ice-spear.main.pin-duration-of-seconds',label:'Pin duration'},
       {id:'glacial-behemoth.abilities.ice-spear.main.cooldown-of-seconds',label:'Cooldown'}
     ],
@@ -440,8 +478,7 @@
       {id:'glacial-behemoth.abilities.frozen-monolith.main.monolith-duration-of-seconds',label:'Monolith duration'},
       {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.radius-of-meters',label:'Blizzard radius'},
       {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.damage-of-per-second',label:'Blizzard damage per second'},
-      {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.movement-speed-slow-of',label:'Movement speed slow'},
-      {id:'glacial-behemoth.abilities.frozen-monolith.monolith.slab-radius-of-meters',label:'Monolith slab’s own radius'}
+      {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.movement-speed-slow-of',label:'Movement speed slow'}
     ],
     'Blitz Markov::item0.notes': [
       {ids:['blitz-markov.abilities.tesla-gun.blue-beam.damage-of-per-second','blitz-markov.abilities.tesla-gun.purple-beam.damage-of-per-second','blitz-markov.abilities.tesla-gun.red-beam.damage-of-per-second','blitz-markov.abilities.tesla-gun.gold-beam.damage-of-per-second'],label:'Damage per second',colors:['#3b82f6','#a855f7','#ef4444','#eab308'],stripRateUnit:true},
@@ -456,8 +493,8 @@
     ],
     'Val::item0.notes': [
       {id:'val.abilities.armor-piercing-sniper-rifle.main.damage-of-per-bullet',label:'Damage per bullet'},
+      {id:'val.abilities.armor-piercing-sniper-rifle.main.amplifies-the-damage-of-bullets-that-land-on-the-weak-point-by',label:'Weak point damage multiplier'},
       {id:'val.abilities.armor-piercing-sniper-rifle.main.reload-time-of-seconds',label:'Reload time'},
-      {id:'val.abilities.armor-piercing-sniper-rifle.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'val.abilities.armor-piercing-sniper-rifle.main.weak-point-duration-of-seconds',label:'Weak point duration'}
     ],
     'Val::item1.notes': [
@@ -469,25 +506,22 @@
     'Val::item3.notes': [
       {ids:['val.abilities.healing-burst.main.normal-healing-for-teammates-of','val.abilities.healing-burst.main.incapacitated-healing-for-teammates-of','val.abilities.healing-burst.main.normal-healing-for-self-of'],label:'Healing (allies / downed / self)'},
       {id:'val.abilities.healing-burst.main.radius-of-meters',label:'Range'},
-      {id:'val.abilities.healing-burst.main.duration-of-seconds',label:'Duration'},
       {id:'val.abilities.healing-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Rogue Val::item0.notes': [
       {id:'rogue-val.abilities.sniper-rifle.main.damage-of-per-bullet',label:'Damage per bullet'},
+      {id:'rogue-val.abilities.sniper-rifle.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'rogue-val.abilities.sniper-rifle.main.reload-time-of-seconds',label:'Reload time'},
       {id:'rogue-val.abilities.sniper-rifle.main.ammo-capacity-of',label:'Ammo capacity'}
     ],
     'Rogue Val::item1.notes': [
       {ids:['rogue-val.abilities.chain-medgun.heal-over-time.normal-healing-of-per-second-for-the-primary-target','rogue-val.abilities.chain-medgun.heal-over-time.normal-healing-of-per-second-for-chained-teammates'],label:'Normal healing (primary / chained)'},
-      {ids:['rogue-val.abilities.chain-medgun.heal-over-time.incapacitated-healing-of-per-second-for-the-primary-target','rogue-val.abilities.chain-medgun.heal-over-time.incapacitated-healing-of-per-second-for-chained-teammates'],label:'Downed healing (primary / chained)'},
-      {id:'rogue-val.abilities.chain-medgun.beam.main-beam-range-of-meters',label:'Primary range'},
-      {id:'rogue-val.abilities.chain-medgun.beam.chain-link-range-of-meters',label:'Chain range'},
+      {ids:['rogue-val.abilities.chain-medgun.beam.main-beam-range-of-meters','rogue-val.abilities.chain-medgun.beam.chain-link-range-of-meters'],label:'Range (m, primary / chained)'},
       {id:'rogue-val.abilities.chain-medgun.ammo.reload-time-of-seconds',label:'Reload time'},
       {id:'rogue-val.abilities.chain-medgun.ammo.ammo-capacity-of',label:'Ammo capacity'}
     ],
     'Rogue Val::item2.notes': [
       {id:'rogue-val.abilities.poison-dart-gun.on-the-monster.damage-of-per-second',label:'Poison damage per second'},
-      {id:'rogue-val.abilities.poison-dart-gun.on-the-monster.ticks-per-second',label:'Ticks per second'},
       {id:'rogue-val.abilities.poison-dart-gun.weapon.effect-duration-of-seconds',label:'Duration'},
       {id:'rogue-val.abilities.poison-dart-gun.weapon.reload-time-of-seconds',label:'Reload time'},
       {id:'rogue-val.abilities.poison-dart-gun.weapon.ammo-capacity-of',label:'Ammo capacity'}
@@ -495,13 +529,14 @@
     'Rogue Val::item3.notes': [
       {ids:['rogue-val.abilities.healing-field.main.normal-healing-for-teammates-of-per-second','rogue-val.abilities.healing-field.main.incapacitated-healing-for-teammates-of-per-second'],label:'Healing (allies / downed)'},
       {id:'rogue-val.abilities.healing-field.main.radius-of-meters',label:'Field range'},
+      {ids:['rogue-val.abilities.healing-field.main.activation-instant-self-heal-of','rogue-val.abilities.healing-field.main.activation-while-incapacitated-instant-self-heal-of'],label:'Self-healing on activation (standing / downed)'},
       {id:'rogue-val.abilities.healing-field.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Lazarus::item0.notes': [
       {id:'lazarus.abilities.silenced-sniper-rifle.main.damage-of-per-bullet',label:'Damage per bullet'},
+      {id:'lazarus.abilities.silenced-sniper-rifle.main.rate-of-fire-of',label:'Rate of fire'},
+      {id:'lazarus.abilities.silenced-sniper-rifle.main.amplifies-the-damage-of-bullets-that-land-on-the-weak-point-by',label:'Weak point damage multiplier'},
       {id:'lazarus.abilities.silenced-sniper-rifle.main.reload-time-of-seconds',label:'Reload time'},
-      {id:'lazarus.abilities.silenced-sniper-rifle.main.ammo-capacity-of',label:'Ammo capacity'},
-      {id:'lazarus.abilities.silenced-sniper-rifle.main.weak-point-duration-of-seconds',label:'Weak point duration'}
     ],
     'Lazarus::item1.notes': [
       {id:'lazarus.abilities.lazarus-device.main.charge-up-time-of-seconds',label:'Charge-up time'},
@@ -511,7 +546,8 @@
     'Lazarus::item2.notes': [
       {id:'lazarus.abilities.personal-cloak.main.duration-of-seconds',label:'Duration'},
       {id:'lazarus.abilities.personal-cloak.main.cooldown-of-seconds',label:'Cooldown'},
-      {id:'lazarus.abilities.personal-cloak.main.health-regeneration-for-self-of-per-second-while-cloaked',label:'Self healing per second while cloaked'}
+      {id:'lazarus.abilities.personal-cloak.main.health-regeneration-for-self-of-per-second-while-cloaked',label:'Self healing per second while cloaked'},
+      {ids:['lazarus.abilities.personal-cloak.main.run-speed-bonus-of-while-cloaked','lazarus.abilities.personal-cloak.main.sprint-speed-bonus-of-while-cloaked'],label:'Run / sprint speed bonus'}
     ],
     'Lazarus::item3.notes': [
       {ids:['lazarus.abilities.healing-burst.main.normal-healing-for-teammates-of','lazarus.abilities.healing-burst.main.incapacitated-healing-for-teammates-of','lazarus.abilities.healing-burst.main.normal-healing-for-self-of'],label:'Healing (allies / downed / self)'},
@@ -519,9 +555,9 @@
       {id:'lazarus.abilities.healing-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Emet::item0.notes': [
-      {id:'emet.abilities.replay-cannon.main.bullet-damage-of',label:'Direct damage'},
-      {id:'emet.abilities.replay-cannon.main.homing-rocket-damage-of-per-rocket',label:'Homing rocket damage'},
+      {ids:['emet.abilities.replay-cannon.main.bullet-damage-of','emet.abilities.replay-cannon.main.homing-rocket-damage-of-per-rocket'],label:'Damage (bullet / homing rocket)'},
       {id:'emet.abilities.replay-cannon.main.ammo-capacity-of',label:'Ammo capacity'},
+      {ids:['emet.abilities.replay-cannon.main.rate-of-fire-of','emet.abilities.replay-cannon.main.rate-of-fire-of-when-firing-straight'],label:'Rate of fire (homing / straight)'},
       {id:'emet.abilities.replay-cannon.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Emet::item1.notes': [
@@ -531,51 +567,59 @@
       {id:'emet.abilities.healing-buoy.buoy.totem-health-of',label:'Buoy health'},
       {id:'emet.abilities.healing-buoy.buoy.throw-cooldown-of-seconds',label:'Throw cooldown'}
     ],
+    'Emet::item2.notes': [
+      {id:'emet.abilities.respawn-beacon.respawn.respawn-delay-of-seconds',label:'Respawn delay / cooldown'},
+      {id:'emet.abilities.respawn-beacon.respawn.arm-time-of-seconds',label:'Arm time'},
+      {id:'emet.abilities.respawn-beacon.beacon.health-of',label:'Beacon health'},
+      {id:'emet.abilities.respawn-beacon.spawn-placement.spawn-search-distance-of-meters',label:'Spawn search distance'}
+    ],
     'Emet::item3.notes': [
       {ids:['emet.abilities.healing-burst.main.normal-healing-for-teammates-of','emet.abilities.healing-burst.main.incapacitated-healing-for-teammates-of','emet.abilities.healing-burst.main.normal-healing-for-self-of'],label:'Healing (allies / downed / self)'},
       {id:'emet.abilities.healing-burst.main.radius-of-meters',label:'Range'},
-      {id:'emet.abilities.healing-burst.main.duration-of-seconds',label:'Duration'},
       {id:'emet.abilities.healing-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Paladin Parnell::item0.notes': [
-      {id:'paladin-parnell.abilities.mutagen-shotgun.main.damage-of-per-pellet',label:'Damage per pellet'},
-      {id:'paladin-parnell.abilities.mutagen-shotgun.main.maximum-cooldown-reduction-of-seconds-per-shot',label:'Cooldown reduction per hit'},
-      {id:'paladin-parnell.abilities.mutagen-shotgun.main.ammo-capacity-of',label:'Ammo capacity'},
-      {id:'paladin-parnell.abilities.mutagen-shotgun.main.reload-time-of-seconds',label:'Reload time'}
+      {ids:['paladin-parnell.abilities.mutagen-shotgun.main.damage-of-per-pellet','paladin-parnell.abilities.mutagen-shotgun.main.pellet-count-of-per-shot'],label:'Damage per pellet × pellets per shot'},
+      {ids:['paladin-parnell.abilities.mutagen-shotgun.main.maximum-cooldown-reduction-of-seconds-per-shot','paladin-parnell.abilities.mutagen-shotgun.main.recharges-the-class-ability-by-seconds-per-leech'],label:'Maximum cooldown reduction in seconds (per shot / per leech)'},
+      {id:'paladin-parnell.abilities.mutagen-shotgun.main.rate-of-fire-of',label:'Rate of fire'},
+      {id:'paladin-parnell.abilities.mutagen-shotgun.main.ammo-capacity-of',label:'Ammo capacity'}
     ],
     'Paladin Parnell::item1.notes': [
       {ids:['paladin-parnell.abilities.generyst-rockets.main.normal-healing-for-teammates-of-per-rocket','paladin-parnell.abilities.generyst-rockets.main.incapacitated-healing-for-teammates-of-per-rocket','paladin-parnell.abilities.generyst-rockets.main.normal-healing-for-self-of-per-rocket'],label:'Healing (allies / downed / self)'},
       {id:'paladin-parnell.abilities.generyst-rockets.main.ammo-capacity-of',label:'Ammo capacity'},
+      {id:'paladin-parnell.abilities.generyst-rockets.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'paladin-parnell.abilities.generyst-rockets.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Paladin Parnell::item2.notes': [
+      {ids:['paladin-parnell.abilities.righteous-fury.on-activation.rate-of-fire-of','paladin-parnell.abilities.righteous-fury.on-activation.reload-speed-of','paladin-parnell.abilities.righteous-fury.on-activation.damage-reduction-of','paladin-parnell.abilities.righteous-fury.on-activation.jump-height-of'],label:'Bonuses (fire rate / reload / damage reduction / jump height)'},
       {id:'paladin-parnell.abilities.righteous-fury.main.active-duration-of-seconds',label:'Duration'},
       {id:'paladin-parnell.abilities.righteous-fury.main.cooldown-of-seconds',label:'Cooldown'}
+    ],
+    'Paladin Parnell::item3.notes': [
+      {ids:['paladin-parnell.abilities.heal-burst.main.normal-healing-for-self-of','paladin-parnell.abilities.heal-burst.main.incapacitated-healing-for-self-of'],label:'Self healing (normal / downed)'},
+      {id:'paladin-parnell.abilities.heal-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Hank::item1.notes': [
       {id:'hank.abilities.shield-projector.main.range-of-meters',label:'Range'},
       {id:'hank.abilities.shield-projector.main.ammo-capacity-of',label:'Ammo capacity'},
-      {id:'hank.abilities.shield-projector.main.reload-time-of-seconds',label:'Reload time'},
-      {id:'hank.abilities.shield-projector.main.reload-delay-of-seconds-when-fully-emptied',label:'Cooldown'}
+      {ids:['hank.abilities.shield-projector.main.reload-time-of-seconds','hank.abilities.shield-projector.main.reload-delay-of-seconds-when-fully-emptied'],label:'Reload time (refill / delay)'}
     ],
     'Hank::item2.notes': [
-      {id:'hank.abilities.orbital-barrage.warning-phase.damage-of-per-rocket',label:'Warning rocket damage'},
-      {id:'hank.abilities.orbital-barrage.warning-phase.rocket-count-of',label:'Warning rockets'},
-      {id:'hank.abilities.orbital-barrage.barrage-phase.damage-of-per-rocket',label:'Barrage rocket damage'},
-      {id:'hank.abilities.orbital-barrage.barrage-phase.rocket-count-of',label:'Barrage rockets'},
-      {ids:['hank.abilities.orbital-barrage.warning-phase.rocket-count-of','hank.abilities.orbital-barrage.barrage-phase.rocket-count-of'],calculate:'sum',label:'Total rockets'},
+      {ids:['hank.abilities.orbital-barrage.warning-phase.damage-of-per-rocket','hank.abilities.orbital-barrage.barrage-phase.damage-of-per-rocket'],label:'Damage per rocket (warning / barrage)'},
+      {ids:['hank.abilities.orbital-barrage.warning-phase.rocket-count-of','hank.abilities.orbital-barrage.barrage-phase.rocket-count-of'],label:'Rockets (warning / barrage)'},
+      {id:'hank.abilities.orbital-barrage.barrage-phase.explosion-radius-of-to-meters-per-rocket',label:'Explosion radius (m, per rocket)'},
       {id:'hank.abilities.orbital-barrage.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Hank::item3.notes': [
       {ids:['hank.abilities.shield-burst.main.shield-of-for-teammates','hank.abilities.shield-burst.main.shield-of-for-self'],label:'Shield (allies / self)'},
+      {ids:['hank.abilities.shield-burst.main.shield-decay-of-per-second-for-teammates','hank.abilities.shield-burst.main.shield-decay-of-per-second-for-self'],label:'Shield decay per second (allies / self)'},
       {id:'hank.abilities.shield-burst.main.radius-of-meters',label:'Range'},
       {id:'hank.abilities.shield-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Tech Sergeant Hank::item1.notes': [
       {id:'tech-sergeant-hank.abilities.shield-charger.shield-charge-rate.shield-of-per-second',label:'Shield per second'},
       {id:'tech-sergeant-hank.abilities.shield-charger.main.ammo-capacity-of',label:'Ammo capacity'},
-      {id:'tech-sergeant-hank.abilities.shield-charger.main.reload-time-of-seconds',label:'Reload time'},
-      {id:'tech-sergeant-hank.abilities.shield-charger.main.reload-delay-of-seconds-when-fully-emptied',label:'Reload delay'}
+      {ids:['tech-sergeant-hank.abilities.shield-charger.main.reload-time-of-seconds','tech-sergeant-hank.abilities.shield-charger.main.reload-delay-of-seconds-when-fully-emptied'],label:'Reload time (refill / delay)'}
     ],
     'Tech Sergeant Hank::item2.notes': [
       {id:'tech-sergeant-hank.abilities.orbital-drill.main.damage-of-per-second',label:'Beam damage per second'},
@@ -586,12 +630,13 @@
     ],
     'Tech Sergeant Hank::item3.notes': [
       {id:'tech-sergeant-hank.abilities.shield-burst.main.shield-of-for-self-and-teammates',label:'Shield for allies and self'},
+      {id:'tech-sergeant-hank.abilities.shield-burst.main.shield-decay-of-per-second-for-self-and-teammates',label:'Shield decay per second'},
       {id:'tech-sergeant-hank.abilities.shield-burst.main.radius-of-meters',label:'Range'},
       {id:'tech-sergeant-hank.abilities.shield-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Markov::item0.notes': [
       {ids:['markov.abilities.lightning-gun.main.main-beam-damage-of-per-second','markov.abilities.lightning-gun.main.chain-beam-damage-of-per-second'],label:'Damage per second (main / chain)',stripRateUnit:true},
-      {id:'markov.abilities.lightning-gun.main.main-beam-range-of-meters',label:'Main beam range'},
+      {ids:['markov.abilities.lightning-gun.main.main-beam-range-of-meters','markov.abilities.lightning-gun.main.child-beam-range-of-meters'],label:'Beam range (main / chain)'},
       {id:'markov.abilities.lightning-gun.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'markov.abilities.lightning-gun.main.reload-time-of-seconds',label:'Recharge time'}
     ],
@@ -609,44 +654,48 @@
     ],
     'Parnell::item0.notes': [
       {ids:['parnell.abilities.combat-shotgun.main.damage-of-per-pellet','parnell.abilities.combat-shotgun.main.pellet-count-of-per-shot'],label:'Damage per pellet × pellets per shot'},
+      {id:'parnell.abilities.combat-shotgun.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'parnell.abilities.combat-shotgun.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'parnell.abilities.combat-shotgun.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Parnell::item1.notes': [
       {id:'parnell.abilities.multifire-rocket-launcher.main.damage-of-per-rocket',label:'Damage per rocket'},
+      {id:'parnell.abilities.multifire-rocket-launcher.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'parnell.abilities.multifire-rocket-launcher.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'parnell.abilities.multifire-rocket-launcher.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Parnell::item2.notes': [
+      {ids:['parnell.abilities.super-soldier.on-activation.rate-of-fire-of','parnell.abilities.super-soldier.on-activation.sprint-speed-of','parnell.abilities.super-soldier.on-activation.run-speed-of','parnell.abilities.super-soldier.on-activation.reload-speed-of','parnell.abilities.super-soldier.on-activation.jump-height-of','parnell.abilities.super-soldier.on-activation.deals-damage-of-to-himself-this-damage-is-not-lethal','parnell.abilities.super-soldier.on-activation.self-damage-cannot-reduce-health-below'],label:'Activation bonuses / self-damage limit (fire rate / speed / reload / jump / self-damage)'},
       {id:'parnell.abilities.super-soldier.main.active-duration-of-seconds',label:'Duration'},
-      {id:'parnell.abilities.super-soldier.on-activation.sprint-speed-of',label:'Sprint speed increase'},
-      {id:'parnell.abilities.super-soldier.on-activation.reload-speed-of',label:'Reload speed increase'},
-      {id:'parnell.abilities.super-soldier.on-activation.jump-height-of',label:'Jump height increase'}
+      {id:'parnell.abilities.super-soldier.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Torvald::item0.notes': [
       {ids:['torvald.abilities.autofire-shotgun.main.damage-of-per-pellet','torvald.abilities.autofire-shotgun.main.pellet-count-of-per-shot'],label:'Damage per pellet × pellets per shot'},
+      {id:'torvald.abilities.autofire-shotgun.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'torvald.abilities.autofire-shotgun.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'torvald.abilities.autofire-shotgun.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Torvald::item1.notes': [
       {id:'torvald.abilities.mortar-cannon.main.damage-of-per-mortar',label:'Damage per mortar'},
+      {id:'torvald.abilities.mortar-cannon.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'torvald.abilities.mortar-cannon.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'torvald.abilities.mortar-cannon.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Torvald::item2.notes': [
-      {id:'torvald.abilities.shrapnel-grenade.weakspots.weakspots-amplify-damage-by',label:'Weak spot count / damage increase'},
+      {id:'torvald.abilities.shrapnel-grenade.weakspots.weakspots-amplify-damage-by',label:'Weak spot damage increase'},
+      {id:'torvald.abilities.shrapnel-grenade.weakspots.applies-to-weakspots-on-the-monster',label:'Weak spot count'},
       {id:'torvald.abilities.shrapnel-grenade.weakspots.weakspot-duration-of-seconds',label:'Weak spot duration'}
     ],
     'Lennox::item0.notes': [
-      {id:'lennox.abilities.plasma-lance.main.the-plasma-lance-builds-up-to-stacks-total',label:'Maximum combo ranks'},
       {ids:['lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st','lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st.2','lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st.3','lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st.4'],label:'Damage by rank'},
-      {ids:['lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st','lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st.2','lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st.3','lennox.abilities.plasma-lance.other-inline-value.stack-x-deals-damage-stack-x-deals-damage-stack-x-deals-damage-st.4'],calculate:'difference',label:'Added damage per rank'},
+      {id:'lennox.abilities.plasma-lance.main.range-of-meters',label:'Range'},
       {id:'lennox.abilities.plasma-lance.main.swing-time-of-seconds-on-hit',label:'Base swing time'},
       {id:'lennox.abilities.plasma-lance.main.combo-timer-of-seconds',label:'Combo timer'}
     ],
     'Lennox::item1.notes': [
       {id:'lennox.abilities.autocannon.main.damage-of-per-bullet',label:'Damage per bullet'},
-      {id:'lennox.abilities.autocannon.main.ammo-capacity-of',label:'Ammo capacity'}
+      {id:'lennox.abilities.autocannon.main.ammo-capacity-of',label:'Ammo capacity'},
+      {id:'lennox.abilities.autocannon.main.rate-of-fire-of',label:'Rate of fire'}
     ],
     'Lennox::item2.notes': [
       {id:'lennox.abilities.thunder-strike.main.reload-time-of-seconds',label:'Cooldown'},
@@ -654,14 +703,14 @@
       {id:'lennox.abilities.thunder-strike.landing.radius-of-meters',label:'Impact radius'}
     ],
     'Hyde::item0.notes': [
-      {id:'hyde.abilities.flamethrower.direct-damage.damage-of-per-tick',label:'Flamethrower damage per tick'},
-      {id:'hyde.abilities.flamethrower.direct-damage.attack-tick-rate-of',label:'Flamethrower ticks per second'},
+      {ids:['hyde.abilities.flamethrower.direct-damage.damage-of-per-tick','hyde.abilities.flamethrower.direct-damage.attack-tick-rate-of'],calculate:'product',label:'Flamethrower direct damage per second'},
       {id:'hyde.abilities.flamethrower.flamethrower-burn-dot.damage-of-per-second',label:'Burn damage per second'},
       {id:'hyde.abilities.flamethrower.direct-damage.ammo-capacity-of',label:'Ammo capacity'},
       {id:'hyde.abilities.flamethrower.direct-damage.reload-time-of-seconds',label:'Reload time'}
     ],
     'Hyde::item1.notes': [
       {id:'hyde.abilities.minigun.main.damage-of-per-bullet',label:'Damage per bullet'},
+      {id:'hyde.abilities.minigun.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'hyde.abilities.minigun.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'hyde.abilities.minigun.main.reload-time-of-seconds',label:'Reload time'}
     ],
@@ -691,6 +740,7 @@
       {id:'wraith.abilities.phantom.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Wraith::item3.notes': [
+      {value:'70 (+0% / +0% / +10%)',label:'Melee damage per swing'},
       {id:'wraith.abilities.supernova.main.max-hits-of',label:'Maximum hits'},
       {id:'wraith.abilities.supernova.super-nova-cloud.duration-of-seconds',label:'Duration'},
       {id:'wraith.abilities.supernova.main.cooldown-of-seconds',label:'Cooldown'}
@@ -702,6 +752,7 @@
       {id:'kraken.abilities.aftershock.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Elder Kraken::item2.notes': [
+      {id:'elder-kraken.abilities.chain-lightning.main.radius-of-meters',label:'Radius'},
       {id:'elder-kraken.abilities.chain-lightning.main.charge-duration-of-seconds',label:'Charge-up time'},
       {id:'elder-kraken.abilities.chain-lightning.main.chain-link-range-of-meters',label:'Chain range'},
       {id:'elder-kraken.abilities.chain-lightning.main.cooldown-of-seconds',label:'Cooldown'}
@@ -725,6 +776,11 @@
       {id:'goliath.abilities.fire-breath.burn-goliath.duration-of-seconds',label:'Burn duration'},
       {id:'goliath.abilities.fire-breath.main.cooldown-of-seconds',label:'Cooldown'}
     ],
+    'Kraken::item1.notes': [
+      {id:'kraken.abilities.banshee-mines.banshee-mine.damage-of',label:'Damage'},
+      {id:'kraken.abilities.banshee-mines.banshee-mine.maximum-explosion-radius-of-meters',label:'Explosion radius'},
+      {id:'kraken.abilities.banshee-mines.main.cooldown-of-seconds',label:'Cooldown'}
+    ],
     'Meteor Goliath::item1.notes': [
       {id:'meteor-goliath.abilities.leap-smash.main.damage-of',label:'Damage'},
       {id:'meteor-goliath.abilities.leap-smash.gold-glow-shockwaves-new.first-bonus-shockwave-damage-of',label:'First bonus shockwave damage'},
@@ -743,10 +799,11 @@
     'Behemoth::item1.notes': [
       {id:'behemoth.abilities.tongue-grab.main.range-of-meters',label:'Range'},
       {id:'behemoth.abilities.tongue-grab.main.damage-of',label:'Damage'},
+      {ids:['behemoth.abilities.tongue-grab.main.minimum-collision-radius-of','behemoth.abilities.tongue-grab.main.maximum-collision-radius-of'],label:'Hitbox radius (minimum / maximum)'},
       {id:'behemoth.abilities.tongue-grab.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Behemoth::item2.notes': [
-      {id:'behemoth.abilities.fissure.main.time-until-locked-in',label:'Time before firing'},
+      {id:'behemoth.abilities.fissure.main.wave-speed-of',label:'Fissure speed'},
       {id:'behemoth.abilities.fissure.main.fissure-width-of-meters',label:'Fissure width'},
       {id:'behemoth.abilities.fissure.main.damage-of',label:'Damage'},
       {id:'behemoth.abilities.fissure.main.cooldown-of-seconds',label:'Cooldown'}
@@ -754,8 +811,7 @@
     'Behemoth::item3.notes': [
       {id:'behemoth.abilities.rock-wall.main.wall-duration-of-seconds',label:'Wall duration'},
       {id:'behemoth.abilities.rock-wall.main.maximum-placement-distance-of-meters',label:'Maximum placement distance'},
-      {id:'behemoth.abilities.rock-wall.main.cooldown-of-seconds',label:'Cooldown'},
-      {id:'behemoth.abilities.rock-wall.slab-pairs.slab-radius-of-meters',label:'Slab’s own radius'}
+      {id:'behemoth.abilities.rock-wall.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Blitz Markov::item1.notes': [
       {id:'blitz-markov.abilities.assault-rifle.main.damage-of-per-bullet',label:'Damage per bullet'},
@@ -766,8 +822,9 @@
     'Renegade Abe::item1.notes': [
       {id:'renegade-abe.abilities.corrosive-grenades.main.damage-of-on-hit',label:'Impact damage'},
       {id:'renegade-abe.abilities.corrosive-grenades.corrosive-dot.damage-of-per-second',label:'Damage per second'},
-      {id:'renegade-abe.abilities.corrosive-grenades.corrosive-dot.duration-of-seconds',label:'Effect duration'},
-      {id:'renegade-abe.abilities.corrosive-grenades.main.duration-of-seconds',label:'Grenade duration'}
+      {id:'renegade-abe.abilities.corrosive-grenades.main.damage-output-reduction-of',label:'Damage output reduction'},
+      {id:'renegade-abe.abilities.corrosive-grenades.main.duration-of-seconds',label:'Effect duration'},
+      {id:'renegade-abe.abilities.corrosive-grenades.main.rate-of-fire-of',label:'Rate of fire'}
     ],
     'Renegade Abe::item2.notes': [
       {id:'renegade-abe.abilities.nerve-toxin-dart.main.damage-amplifier-of',label:'Damage amplification'},
@@ -789,19 +846,19 @@
       {id:'griffin.abilities.gauss-smg.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Abe::item0.notes': [
-      {id:'abe.abilities.custom-shotgun.main.damage-of-per-pellet',label:'Damage per pellet'},
-      {id:'abe.abilities.custom-shotgun.main.pellet-count-of-per-shot',label:'Pellets per shot'},
+      {ids:['abe.abilities.custom-shotgun.main.damage-of-per-pellet','abe.abilities.custom-shotgun.main.pellet-count-of-per-shot'],label:'Damage per pellet × pellets per shot'},
+      {id:'abe.abilities.custom-shotgun.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'abe.abilities.custom-shotgun.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'abe.abilities.custom-shotgun.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Crow::item0.notes': [
-      {id:'crow.abilities.kinetic-long-rifle.rapid-fire.damage-of-per-bullet',label:'Uncharged damage per bullet'},
-      {id:'crow.abilities.kinetic-long-rifle.charged-shot.damage-of-per-bullet',label:'Charged damage per bullet'},
-      {id:'crow.abilities.kinetic-long-rifle.main.reload-time-of-seconds',label:'Reload time'},
-      {id:'crow.abilities.kinetic-long-rifle.main.ammo-capacity-of',label:'Ammo capacity'}
+      {ids:['crow.abilities.kinetic-long-rifle.rapid-fire.damage-of-per-bullet','crow.abilities.kinetic-long-rifle.charged-shot.damage-of-per-bullet'],label:'Damage per bullet (uncharged / charged)'},
+      {id:'crow.abilities.kinetic-long-rifle.main.rate-of-fire-of',label:'Rate of fire'},
+      {id:'crow.abilities.kinetic-long-rifle.charged-shot.charge-up-time-of-second',label:'Charge-up time'}
     ],
     'Jack::item0.notes': [
       {id:'jack.abilities.dual-pistols.main.damage-of-per-bullet',label:'Damage per bullet'},
+      {id:'jack.abilities.dual-pistols.main.rate-of-fire-of',label:'Rate of fire'},
       {id:'jack.abilities.dual-pistols.main.ammo-capacity-of',label:'Ammo capacity'},
       {id:'jack.abilities.dual-pistols.main.reload-time-of-seconds',label:'Reload time'}
     ],
@@ -815,19 +872,20 @@
     ],
     'Sunny::item3.notes': [
       {id:'sunny.abilities.shield-burst.main.shield-of-for-self-and-teammates',label:'Shield amount'},
+      {id:'sunny.abilities.shield-burst.main.shield-decay-of-per-second-for-self-and-teammates',label:'Shield decay per second'},
       {id:'sunny.abilities.shield-burst.main.radius-of-meters',label:'Range'},
-      {id:'sunny.abilities.shield-burst.main.active-duration-of-second',label:'Duration'},
       {id:'sunny.abilities.shield-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Kala::item1.notes': [
       {id:'kala.abilities.armor-reducer.main.armor-reduction-of-per-second',label:'Armor reduction per second'},
       {id:'kala.abilities.armor-reducer.main.range-of-meters',label:'Range'},
       {id:'kala.abilities.armor-reducer.main.ammo-capacity-of',label:'Ammo capacity'},
-      {id:'kala.abilities.armor-reducer.main.ammo-is-consumed-every-seconds',label:'Ammo consumption interval'},
+      {id:'kala.abilities.armor-reducer.main.ammo-is-consumed-every-seconds',label:'Ammo consumption interval (s)'},
       {id:'kala.abilities.armor-reducer.main.reload-time-of-seconds',label:'Reload time'}
     ],
     'Kala::item3.notes': [
       {ids:['kala.abilities.shield-burst.main.shield-of-for-teammates','kala.abilities.shield-burst.main.shield-of-for-self'],label:'Shield (allies / self)'},
+      {ids:['kala.abilities.shield-burst.main.shield-decay-of-per-second-for-teammates','kala.abilities.shield-burst.main.shield-decay-of-per-second-for-self'],label:'Shield decay per second (allies / self)'},
       {id:'kala.abilities.shield-burst.main.radius-of-meters',label:'Range'},
       {id:'kala.abilities.shield-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ]
@@ -845,8 +903,7 @@
     'Goliath::item0.notes': [
       {id:'goliath.abilities.rock-throw.direct-damage.damage-of',label:'Direct damage'},
       {id:'goliath.abilities.rock-throw.main.cooldown-of-seconds',label:'Cooldown'},
-      {id:'goliath.abilities.rock-throw.splash-damage.minimum-radius-of-meters',label:'Minimum splash radius'},
-      {id:'goliath.abilities.rock-throw.splash-damage.maximum-radius-of-meters',label:'Maximum splash radius'}
+      {id:'goliath.abilities.rock-throw.splash-damage.maximum-radius-of-meters',label:'Splash radius'}
     ],
     'Meteor Goliath::item0.notes': [
       {id:'meteor-goliath.abilities.rock-throw.splash-damage.damage-of',label:'Splash damage'},
@@ -856,11 +913,11 @@
        burn:true,label:'Meteor Burn'}
     ],
     'Behemoth::item0.notes': [
-      {id:'behemoth.abilities.lava-bomb.main.time-before-firing-of',label:'Time before firing'},
+      {id:'behemoth.abilities.lava-bomb.main.cooldown-of-seconds',label:'Cooldown'},
+      {id:'behemoth.abilities.lava-bomb.main-projectile.explosion-radius-of-meters',label:'Explosion radius'},
       {id:'behemoth.abilities.lava-bomb.lava-field.field-radius-of-meters',label:'Lava field radius'},
       {id:'behemoth.abilities.lava-bomb.lava-field.field-duration-of-seconds',label:'Lava field duration'},
-      {id:'behemoth.abilities.lava-bomb.lava-field.burn-damage-of-per-second',label:'Lava burn damage per second'},
-      {id:'behemoth.abilities.lava-bomb.lava-field.burn-ticks-per-second',label:'Lava burn ticks per second'}
+      {id:'behemoth.abilities.lava-bomb.lava-field.burn-damage-of-per-second',label:'Lava burn damage per second'}
     ]
   };
   // Other monster abilities retain the default primary-damage scoring.
@@ -907,6 +964,32 @@
       }).join(' | '),m.sources[0]);
       m.label.textContent=m.overrideLabel;return;
     }
+    if(m.calculate==='rate' && m.sources){
+      var intervalValues=formattedStat(m.sources[0]).value.split(/\s*\/\s*/).map(function(value){return parseFloat(value);});
+      var consumptionRate=intervalValues.length===2 && Number.isFinite(intervalValues[0]) && Number.isFinite(intervalValues[1]) && intervalValues[1]
+        ? String(intervalValues[0]/intervalValues[1])+'/s' : '—';
+      setCompactValue(m,consumptionRate,m.sources[0]);
+      m.label.textContent=m.overrideLabel;return;
+    }
+    if(m.calculate==='speed-pair' && m.sources){
+      m.value.textContent=m.sources.map(function(source){
+        var parts=formattedStat(source).value.split(/\s*\/\s*/);
+        if(parts.length!==2) return '—';
+        var bonus=parts[0].replace(/%$/,'');
+        var duration=parts[1].replace(/%$/,'');
+        return bonus+'% for '+duration+'s';
+      }).join(' / ');
+      m.label.textContent=m.overrideLabel;return;
+    }
+    if(m.calculate==='multiply-constant' && m.source){
+      var sourceValue=formattedStat(m.source).value;
+      var scaledValue=sourceValue.split(/\s*\/\s*/).map(function(value){
+        var amount=parseFloat(value);
+        return Number.isFinite(amount)?String(amount*m.factor):'—';
+      }).join(' / ');
+      setCompactValue(m,scaledValue,m.source);
+      m.label.textContent=m.overrideLabel;return;
+    }
     if(m.calculate==='divide' && m.sources){
       var numerator=formattedStat(m.sources[0]).value.split(/\s*\/\s*/).map(function(value){return parseFloat(value.replace(/[^\d.+-]/g,''));});
       var denominator=formattedStat(m.sources[1]).value.split(/\s*\/\s*/).map(function(value){return parseFloat(value.replace(/[^\d.+-]/g,''));});
@@ -931,6 +1014,13 @@
       setCompactValue(m,damageValues.map(function(value){var amount=parseFloat(value);return Number.isFinite(amount)&&Number.isFinite(tickRate)?String(amount*tickRate):'—';}).join(' / '),m.sources[0]);
       m.label.textContent=m.overrideLabel;
       return;
+    }
+    if(m.calculate==='per-tick' && m.sources){
+      var damagePerTick=formattedStat(m.sources[0]).value.split(/\s*\/\s*/);
+      var ticksPerSecond=parseFloat(formattedStat(m.sources[1]).value);
+      var tickInterval=Number.isFinite(ticksPerSecond)&&ticksPerSecond>0?String(Number((1/ticksPerSecond).toFixed(3)))+'s':'—';
+      m.value.textContent=damagePerTick.map(function(damage){return damage+' every '+tickInterval;}).join(' / ');
+      m.label.textContent=m.overrideLabel;return;
     }
     if(m.sources){
       var sourceValues=m.sources.map(function(source){
@@ -1071,7 +1161,7 @@
             if(!source) throw new Error('Missing curated ability stat row: '+id);
             return source;
           });
-          return {li:sources[0],sources:sources.length>1?sources:null,calculate:spec.calculate,groups:spec.groups,colors:spec.colors,stripRateUnit:spec.stripRateUnit,overrideLabel:spec.label};
+          return {li:sources[0],source:sources[0],sources:sources.length>1 || spec.calculate?sources:null,calculate:spec.calculate,factor:spec.factor,groups:spec.groups,colors:spec.colors,stripRateUnit:spec.stripRateUnit,overrideLabel:spec.label};
         });
       }
       // A monster ability can expose several damage rows (e.g. direct,
@@ -1141,7 +1231,7 @@
           grid.appendChild(tile);
           if(choice.colors) val.classList.add('ability-key-value--colored');
           if(choice.stripRateUnit) val.classList.add('ability-key-value--paired');
-          compactSources.push({source:choice.li,sources:choice.sources,value:val,label:label,overrideLabel:choice.overrideLabel,burn:choice.burn,constant:choice.constant,colors:choice.colors,stripRateUnit:choice.stripRateUnit});
+          compactSources.push({source:choice.li,sources:choice.sources,value:val,label:label,overrideLabel:choice.overrideLabel,burn:choice.burn,constant:choice.constant,factor:choice.factor,colors:choice.colors,stripRateUnit:choice.stripRateUnit});
         });
         block.appendChild(grid);
       }
