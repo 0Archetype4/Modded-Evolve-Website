@@ -112,7 +112,7 @@ function reorderAbilityBlocks() {
   ]);
   const GENERAL_NAMES = new Set([
     'Health','Contextual Combat','Feeding Speed','Air Projectile',
-    'General','Global — Monsters','Global — Hunters','Wildlife',
+    'General','Global — Monsters','Global — Hunters','Global - Monsters','Global - Hunters','Wildlife',
     'Progression','Jack Passive'
   ]);
 

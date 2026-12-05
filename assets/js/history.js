@@ -301,9 +301,9 @@ function patchEntryHTML(p, isLatest) {
           ? "https://assets.modded-evolve.com/images/ui/lcdbackgroundtracker.png"
           : patchAbilityIcon(ch.name, a.name, isGen);
         const ttl =
-          isGen && a.name === "Global — Hunters"
+          isGen && /^Global [\u2014-] Hunters$/.test(a.name)
             ? "hunter"
-            : isGen && a.name === "Global — Monsters"
+            : isGen && /^Global [\u2014-] Monsters$/.test(a.name)
               ? "monster"
               : "";
         const nameHTML = ttl
