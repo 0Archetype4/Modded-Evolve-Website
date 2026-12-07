@@ -328,7 +328,16 @@ function patchEntryHTML(p, isLatest) {
         );
       })
       .join("");
-    if (ch.name === "General") {
+    // a named block that isn't a character (Legacy UI, Progression, …) is a themed section
+    const isSection = ch.name !== "General" && !PATCH_ICONS.classOf[ch.name];
+    if (isSection) {
+      entries +=
+        '\n          <div class="sub-entry cat-general cat-section"><div class="sub-abilities-col"><div class="sub-section-name">' +
+        ch.name +
+        "</div>" +
+        abilities +
+        "</div></div>";
+    } else if (ch.name === "General") {
       if (trapBlock)
         entries +=
           '\n          <div class="sub-entry cat-trapper"><div class="sub-abilities-col">' +
@@ -442,9 +451,10 @@ function renderPatchHistory(data) {
   document.dispatchEvent(new CustomEvent("patches:rendered"));
 }
 let patchHistoryPromise = null;
+const PATCH_DATA_URL_DATE = `${PATCH_DATA_URL}?t=${Date.now()}`;
 function loadPatchHistory() {
   if (patchHistoryPromise) return patchHistoryPromise;
-  patchHistoryPromise = fetch(PATCH_DATA_URL, { cache: "no-cache" })
+  patchHistoryPromise = fetch(PATCH_DATA_URL, { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -1328,7 +1338,7 @@ function searchHistory(query) {
   document.querySelectorAll(".patch-entry").forEach((entry) => {
     let entryMatch = false;
     entry.querySelectorAll(".sub-entry").forEach((sub) => {
-      const nameEl = sub.querySelector(".sub-char-name");
+      const nameEl = sub.querySelector(".sub-char-name, .sub-section-name");
       const nameMatch =
         nameEl && nameEl.textContent.trim().toLowerCase().includes(q);
       let abilityNameMatch = false;

@@ -1219,6 +1219,25 @@ img[src*="monsterarmorregenperk"] {
   margin-bottom: 0.6rem;
 }
 
+/* Themed sections (non-character blocks): heading replaces the portrait column */
+#history .sub-entry.cat-section .sub-section-name,
+#patch-modal-char-detail .sub-entry.cat-section .sub-section-name,
+#char-history-body .sub-entry.cat-section .sub-section-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid #111;
+  margin-bottom: 14px;
+}
+#history .sub-entry.cat-section .ability-name,
+#patch-modal-char-detail .sub-entry.cat-section .ability-name,
+#char-history-body .sub-entry.cat-section .ability-name {
+  font-size: 1rem !important;
+}
+
 /* Per-block title colours based on data-title-type */
 #history .sub-entry.cat-general [data-title-type="hunter"] .ability-name,
 #patch-modal-char-detail .sub-entry.cat-general [data-title-type="hunter"] .ability-name,
