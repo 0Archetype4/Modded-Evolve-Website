@@ -740,7 +740,7 @@
     'Wraith::item0.notes': [
       {id:'wraith.abilities.warp-blast.warp-blast-explosion.damage-of',label:'Damage'},
       {id:'wraith.abilities.warp-blast.main.range-of-meters',label:'Warp distance'},
-      {id:'wraith.abilities.warp-blast.warp-blast-explosion.maximum-explosion-radius-of-meters',label:'Explosion radius'},
+      {id:'wraith.abilities.warp-blast.warp-blast-explosion.maximum-explosion-radius-of-meters',label:'Explosion Radius'},
       {id:'wraith.abilities.warp-blast.main.out-of-combat-cooldown-of-seconds',label:'Cooldown out of combat'},
       {id:'wraith.abilities.warp-blast.main.in-combat-cooldown-of-seconds',label:'Cooldown in combat'}
     ],
@@ -757,8 +757,14 @@
       {id:'wraith.abilities.phantom.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Wraith::item3.notes': [
-      {value:'70 (+0% / +0% / +10%)',label:'Melee damage per swing'},
+      {ids:[
+        'wraith.abilities.supernova.other-inline-value.while-inside-super-nova-wraith-s-melee-damage-per-swing-is-adjust',
+        'wraith.abilities.supernova.other-inline-value.value',
+        'wraith.abilities.supernova.other-inline-value.value.2',
+        'wraith.abilities.supernova.other-inline-value.value.3'
+      ],calculate:'melee-bonus-ranks',label:'Melee damage per swing'},
       {id:'wraith.abilities.supernova.main.max-hits-of',label:'Maximum hits'},
+      {id:'wraith.abilities.supernova.super-nova-cloud.radius-of-meters',label:'Radius'},
       {id:'wraith.abilities.supernova.super-nova-cloud.duration-of-seconds',label:'Duration'},
       {id:'wraith.abilities.supernova.main.cooldown-of-seconds',label:'Cooldown'}
     ],
@@ -907,6 +913,11 @@
       {id:'kala.abilities.shield-burst.main.cooldown-of-seconds',label:'Cooldown'}
     ]
   };
+  var compactRankUpgradeExclusions = {
+    'Wraith::item0.notes': new Set([
+      'wraith.abilities.warp-blast.warp-blast-explosion.minimum-explosion-radius-of-meters'
+    ])
+  };
   // The two Rock Throws use different primary compact stats. This changes
   // presentation only; the underlying detailed values remain untouched.
   var primaryMonsterDamageOverrides = {
@@ -973,6 +984,17 @@
   }
   function updateOne(m){
     if(m.constant!==undefined){m.value.textContent=m.constant;m.label.textContent=m.overrideLabel;return;}
+    if(m.calculate==='melee-bonus-ranks' && m.sources){
+      var baseDamage=formattedStat(m.sources[0]).value;
+      var bonuses=m.sources.slice(1).map(function(source){
+        var value=formattedStat(source).value.replace(/%$/,'');
+        return value==='—'?'—':(/^[+−-]/.test(value)?value:'+'+value)+'%';
+      });
+      m.value.textContent=baseDamage==='—'||bonuses.includes('—')
+        ? '—'
+        : baseDamage+' ('+bonuses.join(' / ')+')';
+      m.label.textContent=m.overrideLabel;return;
+    }
     if(m.calculate==='product-groups' && m.sources){
       var sourceValues=m.sources.map(function(source){return formattedStat(source).value.split(/\s*\/\s*/).map(Number);});
       var rankCount=Math.max.apply(null,sourceValues.map(function(values){return values.length;}));
@@ -1072,8 +1094,10 @@
   function refreshRankUpgradeCards(){
     compactCards.forEach(function(card){
       var upgrades=[];
+      var excluded=compactRankUpgradeExclusions[card.notes.getAttribute('data-eid')];
       card.notes.querySelectorAll('li[data-stat]').forEach(function(li){
-        if(card.primary.has(li.getAttribute('data-stat'))) return;
+        var statId=li.getAttribute('data-stat');
+        if(card.primary.has(statId) || (excluded && excluded.has(statId))) return;
         var values=Array.from(li.querySelectorAll('.rank-val')).map(function(v){return v.textContent.trim();});
         if(!values.length){
           // Some legacy detail rows use plain 'rank 1 | rank 2 | rank 3' text
