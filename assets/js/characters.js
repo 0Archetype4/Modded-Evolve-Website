@@ -64,7 +64,7 @@ function reorderAbilityBlocks() {
     'Elder Kraken':     ['Lightning Strike','Banshee Missile','Chain Lightning','Death Spiral'],
     'Wraith':           ['Warp Blast','Abduction','Phantom','Supernova'],
     'Behemoth':         ['Lava Bomb','Tongue Grab','Fissure','Rock Wall'],
-    'Glacial Behemoth': ['Killing Frost', 'Ice Spear', 'Frozen Monolith', 'Deep Freeze'],
+    'Glacial Behemoth': ['Killing Frost', 'Ice Spear', 'Deep Freeze', 'Frozen Monolith'],
     'Gorgon':           ['Web Snare','Spider Trap','Acid Spit','Mimic'],
   };
 
@@ -113,7 +113,7 @@ function reorderAbilityBlocks() {
   const GENERAL_NAMES = new Set([
     'Health','Contextual Combat','Feeding Speed','Air Projectile',
     'General','Global — Monsters','Global — Hunters','Wildlife',
-    'Progression','Jack Passive'
+    'Progression','Jack Passive','Frostbite','Isolation'
   ]);
 
   function blockPriority(block, isMonster, order) {
@@ -123,7 +123,7 @@ function reorderAbilityBlocks() {
     const name = nameEl.textContent.trim();
     const icon = iconEl ? iconEl.getAttribute('src').split('/').pop() : '';
 
-    if (GENERAL_ICONS.has(icon) || GENERAL_NAMES.has(name)) return 0;
+    if (GENERAL_ICONS.has(icon) || GENERAL_NAMES.has(name) || /\(passive\)$/i.test(name)) return 0;
     if (isMonster && /^Traversal/.test(name)) return 1;
     if (order) {
       const idx = order.indexOf(name);
