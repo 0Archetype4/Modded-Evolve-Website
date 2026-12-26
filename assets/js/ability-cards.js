@@ -472,21 +472,26 @@
     'Glacial Behemoth::item0.notes': [
       {id:'glacial-behemoth.abilities.killing-frost.main-projectile.impact-damage-of',label:'Impact damage'},
       {id:'glacial-behemoth.abilities.killing-frost.frost.damage-of-per-second',label:'Frost AOE damage per second'},
-      {ids:['glacial-behemoth.abilities.killing-frost.frost.reload-speed-of','glacial-behemoth.abilities.killing-frost.frost.weapon-switch-speed-of','glacial-behemoth.abilities.killing-frost.frost.beam-weapon-recharge-rate-of'],label:'Enemy speed penalties (reload / weapon swap / beam recharge)'},
+      {id:'glacial-behemoth.abilities.killing-frost.frost.reload-speed-of',label:'Enemy speed penalties (reload / weapon swap / beam recharge)'},
       {id:'glacial-behemoth.abilities.killing-frost.frost.lifetime-of-seconds',label:'Frost duration'},
       {id:'glacial-behemoth.abilities.killing-frost.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Glacial Behemoth::item1.notes': [
       {id:'glacial-behemoth.abilities.ice-spear.main.damage-of',label:'Damage'},
       {ids:['glacial-behemoth.abilities.ice-spear.main.minimum-collision-radius-of','glacial-behemoth.abilities.ice-spear.main.maximum-collision-radius-of'],label:'Hitbox radius (minimum / maximum)'},
-      {id:'glacial-behemoth.abilities.ice-spear.main.pin-duration-of-seconds',label:'Pin duration'},
+      {id:'glacial-behemoth.abilities.ice-spear.hunter-effect.effect-duration-of-seconds',label:'Movement-disabling effect duration'},
       {id:'glacial-behemoth.abilities.ice-spear.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Glacial Behemoth::item2.notes': [
-      {id:'glacial-behemoth.abilities.frozen-monolith.main.monolith-duration-of-seconds',label:'Monolith duration'},
-      {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.radius-of-meters',label:'Blizzard radius'},
+      {id:'glacial-behemoth.abilities.deep-freeze.main.damage-of',label:'Damage'},
+      {id:'glacial-behemoth.abilities.deep-freeze.main.frostbite-shatter-damage-of',label:'Frostbite shatter damage'},
+      {id:'glacial-behemoth.abilities.deep-freeze.main.cooldown-of-seconds',label:'Cooldown'}
+    ],
+    'Glacial Behemoth::item3.notes': [
+      {id:'glacial-behemoth.abilities.frozen-monolith.main.monolith-health-of',label:'Monolith health'},
       {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.damage-of-per-second',label:'Blizzard damage per second'},
-      {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.movement-speed-slow-of',label:'Movement speed slow'}
+      {id:'glacial-behemoth.abilities.frozen-monolith.blizzard.hunter-deployable-damage-of-per-second',label:'Hunter deployable damage'},
+      {id:'glacial-behemoth.abilities.frozen-monolith.main.cooldown-of-seconds',label:'Cooldown'}
     ],
     'Blitz Markov::item0.notes': [
       {ids:['blitz-markov.abilities.tesla-gun.blue-beam.damage-of-per-second','blitz-markov.abilities.tesla-gun.purple-beam.damage-of-per-second','blitz-markov.abilities.tesla-gun.red-beam.damage-of-per-second','blitz-markov.abilities.tesla-gun.gold-beam.damage-of-per-second'],label:'Damage per second',colors:['#3b82f6','#a855f7','#ef4444','#eab308'],stripRateUnit:true},

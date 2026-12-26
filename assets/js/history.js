@@ -12,7 +12,7 @@ const CHAR_STATS_URL =
 function applyCharacterStats(data) {
   const lines = [];
   for (const ch of Object.values((data && data.characters) || {})) {
-    for (const sec of ["general", "traversal"])
+    for (const sec of ["general", "traversal", "passive"])
       for (const g of Object.values((ch[sec] && ch[sec].groups) || {}))
         lines.push(...g);
     for (const ab of Object.values(ch.abilities || {}))
