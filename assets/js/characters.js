@@ -133,6 +133,7 @@ function reorderAbilityBlocks() {
   }
 
   document.querySelectorAll('.sub-entry').forEach(function(sub) {
+    if (sub.classList.contains('keep-order')) return;
     const charNameEl = sub.querySelector('.sub-char-name');
     if (!charNameEl) return;
     const charName  = charNameEl.textContent.trim();

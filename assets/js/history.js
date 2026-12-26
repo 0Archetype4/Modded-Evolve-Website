@@ -145,6 +145,7 @@ function patchAbilityIcon(charName, abilityName, general) {
   abilityName =
     {
       "Living Fortress (passive)": "Living Fortress",
+      "Frost Armor": "Living Fortress",
       Repulser: "Repulsor",
       "Healing Buoys": "Healing Buoy",
       "Mechanised Recharge": "Mechanized Recharge",
@@ -360,6 +361,7 @@ function patchEntryHTML(p, isLatest) {
       entries +=
         '\n          <div class="sub-entry cat-' +
         cls +
+        (p.keepOrder ? " keep-order" : "") +
         '"><div class="sub-portrait-col"><img loading="lazy" decoding="async" class="fullbody" src="' +
         portrait +
         '" alt="' +
